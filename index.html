@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anders Edwards | YA Dystopian Sci-Fi Author of Erased</title>
+  <meta name="description" content="Anders Edwards is the author of Erased, a YA dystopian sci-fi novel. Explore the Erased series, read reviews, and join the reader list.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@300;400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <style>
+    /* ═══════════════════════════════════════════
+       RESET & BASE
+       ═══════════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Rajdhani', sans-serif;
+      background: #f5f1ec;
+      color: #1a1a2e;
+      line-height: 1.6;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; }
+
+    /* ═══════════════════════════════════════════
+       COLOR VARIABLES
+       ═══════════════════════════════════════════ */
+    :root {
+      --dark-bg: #050a0d;
+      --dark-bg-2: #0d1a20;
+      --teal: #4ecdc4;
+      --teal-dim: #2e7d7b;
+      --orange: #e05a2b;
+      --orange-dark: #c0401a;
+      --light-bg: #f5f1ec;
+      --light-bg-alt: #ede8e1;
+      --light-text: #2c2c3e;
+      --light-text-secondary: #4a5568;
+      --light-border: #d4cfc8;
+      --cream: #e8f0ee;
+    }
+
+    /* ═══════════════════════════════════════════
+       HEADER (DARK)
+       ═══════════════════════════════════════════ */
+    .ae-header {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+      background: linear-gradient(135deg, #050a0d 0%, #0d1a20 40%, #111a14 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-bottom: 3px solid var(--orange);
+    }
+
+    .ae-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(46,125,123,0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(46,125,123,0.07) 1px, transparent 1px);
+      background-size: 40px 40px;
+      animation: ae-gridScroll 20s linear infinite;
+    }
+    @keyframes ae-gridScroll {
+      0% { background-position: 0 0; }
+      100% { background-position: 40px 40px; }
+    }
+
+    .ae-scanlines {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.12) 2px, rgba(0,0,0,0.12) 4px);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .ae-glow-left {
+      position: absolute; left: -80px; top: 50%; transform: translateY(-50%);
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(46,125,123,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .ae-glow-right {
+      position: absolute; right: -80px; top: 50%; transform: translateY(-50%);
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(224,90,43,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .ae-inner {
+      position: relative; z-index: 5;
+      display: flex; align-items: center; gap: 48px;
+      padding: 40px 60px 60px;
+      max-width: 1100px; width: 100%;
+    }
+
+    .ae-book-wrap {
+      position: relative; flex-shrink: 0;
+      transition: transform 0.4s ease;
+    }
+    .ae-book-wrap:hover { transform: translateY(-6px) scale(1.03); }
+    .ae-book-wrap img {
+      display: block; border-radius: 3px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.7), 0 4px 16px rgba(0,0,0,0.5);
+      width: 160px;
+    }
+    .ae-book-link { display: block; text-decoration: none; cursor: pointer; }
+
+    .ae-book-glow-teal {
+      position: absolute; inset: -12px; border-radius: 6px;
+      box-shadow: 0 0 30px rgba(78,205,196,0.25), inset 0 0 20px rgba(78,205,196,0.05);
+      pointer-events: none;
+    }
+    .ae-book-glow-orange {
+      position: absolute; inset: -12px; border-radius: 6px;
+      box-shadow: 0 0 30px rgba(224,90,43,0.3), inset 0 0 20px rgba(224,90,43,0.05);
+      pointer-events: none;
+    }
+
+    .ae-center-text { flex: 1; text-align: center; }
+
+    .ae-label-top {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 13px; letter-spacing: 4px;
+      color: var(--orange); text-transform: uppercase;
+      opacity: 0.85; margin-bottom: 10px;
+    }
+    .ae-author-link { text-decoration: none; cursor: pointer; display: inline-block; }
+    .ae-author-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(52px, 7vw, 84px);
+      letter-spacing: 6px; color: #e8f0ee;
+      line-height: 0.95;
+      text-shadow: 0 0 40px rgba(78,205,196,0.2), 0 2px 4px rgba(0,0,0,0.8);
+      transition: color 0.2s ease;
+    }
+    .ae-author-link:hover .ae-author-name { color: var(--teal); }
+
+    .ae-divider {
+      display: flex; align-items: center; justify-content: center;
+      gap: 12px; margin: 14px 0;
+    }
+    .ae-divider-line { height: 1px; width: 60px; background: linear-gradient(90deg, transparent, var(--orange)); }
+    .ae-divider-line.right { background: linear-gradient(90deg, var(--orange), transparent); }
+    .ae-divider-diamond { width: 6px; height: 6px; background: var(--orange); transform: rotate(45deg); }
+
+    .ae-tagline {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 16px; font-weight: 300;
+      letter-spacing: 5px; color: #6a8a90;
+      text-transform: uppercase;
+    }
+
+    .ae-series-tag {
+      display: inline-block; margin-top: 18px;
+      padding: 6px 18px;
+      border: 1px solid rgba(78,205,196,0.3);
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 12px; letter-spacing: 3px;
+      color: var(--teal); text-transform: uppercase;
+      background: rgba(78,205,196,0.05);
+    }
+
+    /* Corner brackets */
+    .ae-bracket {
+      position: absolute; width: 20px; height: 20px;
+      border-color: var(--orange); border-style: solid; opacity: 0.5;
+    }
+    .ae-bracket-tl { top: 16px; left: 16px; border-width: 2px 0 0 2px; }
+    .ae-bracket-tr { top: 16px; right: 16px; border-width: 2px 2px 0 0; }
+    .ae-bracket-bl { bottom: 16px; left: 16px; border-width: 0 0 2px 2px; }
+    .ae-bracket-br { bottom: 16px; right: 16px; border-width: 0 2px 2px 0; }
+
+    /* Data strip */
+    .ae-data-strip {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 34px;
+      background: rgba(0,0,0,0.4);
+      border-top: 1px solid rgba(46,125,123,0.2);
+      display: flex; align-items: center;
+      padding: 0 20px; gap: 30px;
+      z-index: 6; overflow: hidden; justify-content: center;
+    }
+    .ae-data-item {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 12px; color: rgba(106,138,144,0.7);
+      letter-spacing: 2px; text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .ae-data-item span { color: var(--orange); }
+
+    /* ═══════════════════════════════════════════
+       BOOKS SECTION (LIGHT MODE)
+       ═══════════════════════════════════════════ */
+    .ae-books {
+      background: var(--light-bg);
+      padding: 80px 40px;
+      position: relative;
+    }
+
+    .ae-books-inner { max-width: 1000px; margin: 0 auto; position: relative; z-index: 2; }
+
+    .ae-section-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 12px; letter-spacing: 4px;
+      color: var(--orange); text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .ae-section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 52px; letter-spacing: 4px;
+      color: var(--light-text);
+      margin-bottom: 48px; line-height: 1;
+    }
+
+    .ae-book-card {
+      display: flex; gap: 48px; align-items: flex-start;
+      margin-bottom: 64px; padding-bottom: 64px;
+      border-bottom: 1px solid var(--light-border);
+    }
+    .ae-book-card:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+    .ae-book-card-cover { flex-shrink: 0; position: relative; }
+    .ae-book-card-cover img {
+      width: 200px; display: block; border-radius: 4px;
+      box-shadow: 0 16px 48px rgba(0,0,0,0.15), 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.4s ease;
+    }
+    .ae-book-card-cover img:hover { transform: translateY(-6px) scale(1.02); }
+
+    .ae-award-badge {
+      position: absolute; bottom: -14px; right: -14px;
+      background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+      color: #fff;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 9px; letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 8px 12px; border-radius: 2px;
+      box-shadow: 0 4px 12px rgba(224,90,43,0.4);
+      line-height: 1.4; text-align: center; max-width: 100px;
+    }
+
+    .ae-book-card-info { flex: 1; }
+
+    .ae-book-tag {
+      display: inline-block;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px; letter-spacing: 3px;
+      color: var(--teal-dim); border: 1px solid rgba(46,125,123,0.3);
+      padding: 4px 12px; text-transform: uppercase;
+      margin-bottom: 14px;
+      background: rgba(46,125,123,0.06);
+    }
+
+    .ae-book-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 46px; letter-spacing: 3px;
+      color: var(--light-text);
+      line-height: 1; margin-bottom: 6px;
+    }
+    .ae-book-subtitle {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 15px; color: var(--orange);
+      letter-spacing: 2px; text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .ae-book-desc {
+      font-size: 18px; font-weight: 400;
+      color: var(--light-text-secondary);
+      line-height: 1.8; margin-bottom: 28px;
+      max-width: 560px;
+    }
+
+    .ae-btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .ae-btn {
+      display: inline-block; padding: 12px 28px;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 12px; letter-spacing: 2px;
+      text-transform: uppercase; text-decoration: none;
+      border-radius: 3px; transition: all 0.3s ease; cursor: pointer;
+    }
+    .ae-btn-primary {
+      background: var(--orange); color: #fff;
+      border: 1px solid var(--orange);
+    }
+    .ae-btn-primary:hover {
+      background: var(--orange-dark); border-color: var(--orange-dark);
+      transform: translateY(-2px); box-shadow: 0 8px 20px rgba(224,90,43,0.3);
+    }
+    .ae-btn-secondary {
+      background: transparent; color: var(--teal-dim);
+      border: 1px solid rgba(46,125,123,0.4);
+    }
+    .ae-btn-secondary:hover {
+      background: rgba(46,125,123,0.08); transform: translateY(-2px);
+    }
+
+    .ae-coming-soon-overlay {
+      position: absolute; top: 12px; left: 0; right: 0; text-align: center;
+    }
+    .ae-coming-soon-tag {
+      display: inline-block; background: rgba(224,90,43,0.9);
+      color: #fff; font-family: 'Share Tech Mono', monospace;
+      font-size: 10px; letter-spacing: 3px;
+      padding: 4px 12px; text-transform: uppercase;
+    }
+    .ae-release-date {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 13px; color: var(--orange);
+      letter-spacing: 2px; margin-bottom: 20px;
+    }
+
+    /* ═══════════════════════════════════════════
+       REVIEWS SECTION (LIGHT MODE)
+       ═══════════════════════════════════════════ */
+    .ae-reviews {
+      background: var(--light-bg-alt);
+      padding: 80px 40px;
+      position: relative;
+    }
+    .ae-reviews::after {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(224,90,43,0.3), transparent);
+    }
+
+    .ae-reviews-inner { max-width: 1000px; margin: 0 auto; position: relative; z-index: 2; }
+
+    .ae-reviews-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 24px; margin-bottom: 24px;
+    }
+
+    .ae-review-card {
+      background: #fff;
+      border: 1px solid var(--light-border);
+      border-left: 3px solid var(--orange);
+      padding: 28px; position: relative;
+      border-radius: 4px;
+      transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .ae-review-card:hover {
+      border-left-color: var(--teal);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+    .ae-review-card.ae-featured { grid-column: span 2; border-left-color: var(--teal-dim); }
+
+    .ae-review-quote-mark {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 64px; color: rgba(224,90,43,0.12);
+      line-height: 0.6; margin-bottom: 16px; display: block;
+    }
+    .ae-review-text {
+      font-size: 17px; font-weight: 400;
+      color: var(--light-text-secondary);
+      line-height: 1.7; margin-bottom: 20px; font-style: italic;
+    }
+    .ae-review-card.ae-featured .ae-review-text { font-size: 18px; color: var(--light-text); }
+
+    .ae-review-source { display: flex; align-items: center; gap: 10px; }
+    .ae-review-stars { color: var(--orange); font-size: 14px; letter-spacing: 2px; }
+    .ae-review-name {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px; letter-spacing: 2px;
+      color: var(--teal-dim); text-transform: uppercase;
+    }
+    .ae-review-dot { width: 3px; height: 3px; background: rgba(46,125,123,0.3); border-radius: 50%; }
+
+    .ae-award-row {
+      display: flex; align-items: center; gap: 20px;
+      margin-top: 40px; padding: 20px 28px;
+      border: 1px solid rgba(224,90,43,0.2);
+      background: rgba(224,90,43,0.04);
+      border-radius: 4px;
+    }
+    .ae-award-icon { font-size: 32px; flex-shrink: 0; }
+    .ae-award-text-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 10px; letter-spacing: 3px;
+      color: var(--orange); text-transform: uppercase; margin-bottom: 4px;
+    }
+    .ae-award-text-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 24px; letter-spacing: 2px; color: var(--light-text);
+    }
+
+    /* ═══════════════════════════════════════════
+       ABOUT SECTION (LIGHT MODE)
+       ═══════════════════════════════════════════ */
+    .ae-about {
+      background: var(--light-bg);
+      padding: 80px 40px;
+      position: relative;
+    }
+    .ae-about::after {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(78,205,196,0.2), transparent);
+    }
+
+    .ae-about-inner {
+      max-width: 1000px; margin: 0 auto;
+      display: flex; gap: 64px; align-items: flex-start;
+      position: relative; z-index: 2;
+    }
+    .ae-about-left { flex: 1; }
+    .ae-about-photo-wrap {
+      flex-shrink: 0; width: 220px; position: relative;
+    }
+    .ae-about-photo-wrap::before {
+      content: ''; position: absolute;
+      top: 10px; left: 10px; right: -10px; bottom: -10px;
+      border: 1px solid rgba(224,90,43,0.3); z-index: 0;
+    }
+    .ae-about-photo-wrap img {
+      width: 100%; display: block; position: relative; z-index: 1;
+      filter: grayscale(10%) contrast(1.03);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.12);
+      border-radius: 2px;
+    }
+
+    .ae-about-bio {
+      font-size: 18px; font-weight: 400;
+      color: var(--light-text-secondary);
+      line-height: 1.8; margin-bottom: 16px;
+    }
+    .ae-about-bio:last-of-type { margin-bottom: 32px; }
+
+    .ae-about-right { flex-shrink: 0; width: 280px; }
+
+    .ae-stat-block {
+      background: #fff;
+      border: 1px solid var(--light-border);
+      padding: 24px; margin-bottom: 16px;
+      position: relative; border-radius: 4px;
+    }
+    .ae-stat-block::before {
+      content: ''; position: absolute; top: 0; left: 0;
+      width: 3px; height: 100%;
+      background: linear-gradient(180deg, var(--orange), var(--teal));
+      border-radius: 3px 0 0 3px;
+    }
+    .ae-stat-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 10px; letter-spacing: 3px;
+      color: var(--teal-dim); text-transform: uppercase; margin-bottom: 6px;
+    }
+    .ae-stat-value {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 30px; letter-spacing: 2px;
+      color: var(--light-text); line-height: 1;
+    }
+    .ae-stat-sub {
+      font-size: 13px; color: var(--light-text-secondary);
+      margin-top: 4px; letter-spacing: 1px;
+    }
+
+    .ae-inspiration-block {
+      background: rgba(224,90,43,0.04);
+      border: 1px solid rgba(224,90,43,0.15);
+      padding: 20px; border-radius: 4px;
+    }
+    .ae-inspiration-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 10px; letter-spacing: 3px;
+      color: var(--orange); text-transform: uppercase; margin-bottom: 8px;
+    }
+    .ae-inspiration-text {
+      font-size: 15px; color: var(--light-text-secondary);
+      line-height: 1.6; font-style: italic;
+    }
+
+    /* ═══════════════════════════════════════════
+       NEWSLETTER SECTION (LIGHT MODE)
+       ═══════════════════════════════════════════ */
+    .ae-newsletter {
+      background: var(--light-bg-alt);
+      padding: 80px 40px;
+      position: relative; text-align: center;
+    }
+    .ae-newsletter::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(224,90,43,0.3), transparent);
+    }
+
+    .ae-newsletter-inner { max-width: 600px; margin: 0 auto; position: relative; z-index: 2; }
+
+    .ae-newsletter-desc {
+      font-size: 18px; color: var(--light-text-secondary);
+      line-height: 1.7; margin-bottom: 40px; font-weight: 400;
+    }
+
+    .ae-newsletter-form-wrap {
+      border: 1px solid var(--light-border);
+      padding: 36px; background: #fff;
+      position: relative; border-radius: 4px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    }
+    .ae-newsletter-form-wrap::before {
+      content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px;
+      background: linear-gradient(90deg, var(--orange), var(--teal));
+      border-radius: 4px 4px 0 0;
+    }
+
+    .ae-form-row { display: flex; gap: 0; }
+    .ae-form-input {
+      flex: 1; background: var(--light-bg);
+      border: 1px solid var(--light-border); border-right: none;
+      color: var(--light-text);
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 14px; letter-spacing: 1px;
+      padding: 14px 20px; outline: none;
+      transition: border-color 0.3s ease;
+    }
+    .ae-form-input::placeholder { color: #9ca3af; }
+    .ae-form-input:focus { border-color: var(--teal); }
+    .ae-form-submit {
+      background: var(--orange); color: #fff;
+      border: 1px solid var(--orange);
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 12px; letter-spacing: 2px;
+      text-transform: uppercase; padding: 14px 28px;
+      cursor: pointer; transition: background 0.3s ease, transform 0.2s ease;
+      white-space: nowrap;
+    }
+    .ae-form-submit:hover { background: var(--orange-dark); transform: translateY(-1px); }
+    .ae-form-note {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 10px; letter-spacing: 2px;
+      color: #9ca3af; text-transform: uppercase; margin-top: 12px;
+    }
+
+    .ae-perks {
+      display: flex; justify-content: center; gap: 32px;
+      margin-top: 32px; flex-wrap: wrap;
+    }
+    .ae-perk {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px; letter-spacing: 2px;
+      color: var(--teal-dim); text-transform: uppercase;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .ae-perk::before { content: '//'; color: var(--orange); }
+
+    /* ═══════════════════════════════════════════
+       FOOTER (DARK)
+       ═══════════════════════════════════════════ */
+    .ae-footer {
+      background: linear-gradient(180deg, #0a1419 0%, #050a0d 100%);
+      padding: 48px 40px 32px;
+      text-align: center;
+      border-top: 3px solid var(--orange);
+    }
+
+    .ae-social-links {
+      display: flex; justify-content: center; gap: 24px;
+      margin-bottom: 28px;
+    }
+    .ae-social-link {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 44px; height: 44px;
+      border: 1px solid rgba(78,205,196,0.3);
+      border-radius: 50%;
+      color: var(--teal);
+      transition: all 0.3s ease;
+    }
+    .ae-social-link:hover {
+      border-color: var(--orange);
+      color: var(--orange);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(224,90,43,0.2);
+    }
+    .ae-social-link svg { width: 20px; height: 20px; fill: currentColor; }
+
+    .ae-social-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px; letter-spacing: 3px;
+      color: rgba(106,138,144,0.5);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .ae-footer-copy {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px; color: rgba(106,138,144,0.4);
+      letter-spacing: 2px;
+    }
+
+    /* ═══════════════════════════════════════════
+       MOBILE RESPONSIVE
+       ═══════════════════════════════════════════ */
+    @media (max-width: 768px) {
+      .ae-inner {
+        flex-direction: column; align-items: center;
+        gap: 24px; padding: 40px 24px 56px;
+      }
+      .ae-center-text { order: 1; width: 100%; }
+      .ae-books-mobile-row {
+        order: 2; display: flex;
+        gap: 24px; justify-content: center;
+      }
+      .ae-book-wrap img { width: 120px; }
+      .ae-author-name { font-size: 52px; }
+      .ae-bracket { display: none; }
+      .ae-data-strip { gap: 16px; }
+      .ae-data-item:nth-child(3), .ae-data-item:nth-child(4) { display: none; }
+
+      .ae-book-card { flex-direction: column; gap: 32px; }
+      .ae-book-card-cover img { width: 160px; }
+      .ae-books { padding: 60px 24px; }
+
+      .ae-reviews-grid { grid-template-columns: 1fr; }
+      .ae-review-card.ae-featured { grid-column: span 1; }
+      .ae-reviews { padding: 60px 24px; }
+
+      .ae-about-inner { flex-direction: column; gap: 40px; }
+      .ae-about-right { width: 100%; }
+      .ae-about-photo-wrap { width: 180px; }
+      .ae-about { padding: 60px 24px; }
+
+      .ae-newsletter { padding: 60px 24px; }
+      .ae-newsletter-form-wrap { padding: 24px 16px; }
+    }
+
+    @media (max-width: 480px) {
+      .ae-form-row { flex-direction: column; }
+      .ae-form-input { border-right: 1px solid var(--light-border); border-bottom: none; }
+    }
+
+    /* Desktop: undo mobile-row wrapping */
+    @media (min-width: 769px) {
+      .ae-books-mobile-row { display: contents; }
+      .ae-book-main { order: 0; }
+      .ae-center-text { order: 1; }
+      .ae-book-secondary { order: 2; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ════════════════════════════════════════════
+       HEADER (DARK)
+       ════════════════════════════════════════════ -->
+  <header class="ae-header">
+    <div class="ae-grid-bg"></div>
+    <div class="ae-scanlines"></div>
+    <div class="ae-glow-left"></div>
+    <div class="ae-glow-right"></div>
+
+    <div class="ae-bracket ae-bracket-tl"></div>
+    <div class="ae-bracket ae-bracket-tr"></div>
+    <div class="ae-bracket ae-bracket-bl"></div>
+    <div class="ae-bracket ae-bracket-br"></div>
+
+    <div class="ae-inner">
+      <div class="ae-books-mobile-row">
+        <div class="ae-book-wrap ae-book-main">
+          <a href="#ae-books" class="ae-book-link">
+            <div class="ae-book-glow-teal"></div>
+            <img src="https://cdn.prod.website-files.com/69ab189d5e10a43085bcceb2/69ab1a21cf875e43840c121e_ebook%20cover.jpg" alt="Erased by Anders Edwards">
+          </a>
+        </div>
+        <div class="ae-book-wrap ae-book-secondary">
+          <a href="#ae-books" class="ae-book-link">
+            <div class="ae-book-glow-orange"></div>
+            <img src="https://cdn.prod.website-files.com/69ab189d5e10a43085bcceb2/69ab1a3a35769ea76cacd90f_36b49556b1eec79e08bd7c79a5935200_WHTA.jpg" alt="What Happened to Ava? by Anders Edwards">
+          </a>
+        </div>
+      </div>
+
+      <div class="ae-center-text">
+        <div class="ae-label-top">// Author</div>
+        <a href="/" class="ae-author-link">
+          <div class="ae-author-name">Anders<br>Edwards</div>
+        </a>
+        <div class="ae-divider">
+          <div class="ae-divider-line"></div>
+          <div class="ae-divider-diamond"></div>
+          <div class="ae-divider-line right"></div>
+        </div>
+        <div class="ae-tagline">Dystopian · Sci-Fi · Young Adult</div>
+        <a href="#ae-books" class="ae-series-tag">The Erased Series</a>
+      </div>
+    </div>
+
+    <div class="ae-data-strip">
+      <div class="ae-data-item">Status: <span>Active</span></div>
+      <div class="ae-data-item">Series: <span>Erased</span></div>
+      <div class="ae-data-item">Genre: <span>YA · Dystopian · Sci-Fi</span></div>
+      <div class="ae-data-item">Author: <span>Anders Edwards</span></div>
+    </div>
+  </header>
+
+  <!-- ════════════════════════════════════════════
+       BOOKS SECTION (LIGHT)
+       ════════════════════════════════════════════ -->
+  <section class="ae-books" id="ae-books">
+    <div class="ae-books-inner">
+      <div class="ae-section-label">// The Erased Series</div>
+      <div class="ae-section-title">The Books</div>
+
+      <!-- Book 1: Erased -->
+      <div class="ae-book-card">
+        <div class="ae-book-card-cover">
+          <img src="https://cdn.prod.website-files.com/69ab189d5e10a43085bcceb2/69ab1a21cf875e43840c121e_ebook%20cover.jpg" alt="Erased by Anders Edwards">
+          <div class="ae-award-badge">Wishing Shelf Finalist Best Teen Book 2025</div>
+        </div>
+        <div class="ae-book-card-info">
+          <div class="ae-book-tag">Novel · Book 1</div>
+          <div class="ae-book-title">Erased</div>
+          <div class="ae-book-subtitle">The Erased Series</div>
+          <div class="ae-book-desc">
+            Seph lives in a world meticulously engineered for efficiency. Every decision is optimized by the nano chip embedded beneath his skin. The chip promises safety, health, and order &mdash; but Seph has always felt like an outlier. As he unravels the truth behind NexTech, the corporation controlling the chips, he discovers a plan far darker than he could have imagined. One that threatens to strip away the last remnants of free will.
+          </div>
+          <div class="ae-book-desc">
+            In a world where every movement is tracked, every emotion analyzed, and every relationship predetermined, rebellion isn't just dangerous &mdash; it's nearly impossible.
+          </div>
+          <div class="ae-btn-row">
+            <a href="https://a.co/d/0hCsulyV" class="ae-btn ae-btn-primary" target="_blank" rel="noopener">Buy on Amazon</a>
+            <a href="/category/erased" class="ae-btn ae-btn-secondary">Get a Signed Copy</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Book 2: What Happened to Ava? -->
+      <div class="ae-book-card">
+        <div class="ae-book-card-cover">
+          <div class="ae-coming-soon-overlay">
+            <div class="ae-coming-soon-tag">Coming Soon</div>
+          </div>
+          <img src="https://cdn.prod.website-files.com/69ab189d5e10a43085bcceb2/69ab1a3a35769ea76cacd90f_36b49556b1eec79e08bd7c79a5935200_WHTA.jpg" alt="What Happened to Ava? by Anders Edwards">
+        </div>
+        <div class="ae-book-card-info">
+          <div class="ae-book-tag">Novella · Companion</div>
+          <div class="ae-book-title">What Happened<br>to Ava?</div>
+          <div class="ae-book-subtitle">An Erased Novella</div>
+          <div class="ae-release-date">// Releasing 04.10.2025</div>
+          <div class="ae-book-desc">
+            Before she disappeared, Ava uncovered the truth. Ava was a senior developer at NexTech &mdash; brilliant, trusted, and deeply loyal to the system that promised a better world. When data she was analyzing vanished overnight, she looked closer. What she uncovered wasn't a glitch.
+          </div>
+          <div class="ae-book-desc">
+            As Ava searched deeper into NexTech's systems, she begins to realize that the technology designed to read human emotion may be doing something far more dangerous. When she finally uncovers the truth, she is stopped, labeled paranoid, and sent to The Apex Wellness Center &mdash; a place that doesn't treat illness so much as it erases it.
+          </div>
+          <div class="ae-book-desc" style="font-style: italic; font-weight: 500; color: var(--light-text);">
+            Some truths don't get exposed. They get erased.
+          </div>
+          <div class="ae-btn-row">
+            <a href="https://www.amazon.com/dp/B0GRJW3CM1" class="ae-btn ae-btn-primary" target="_blank" rel="noopener">Pre-Order on Amazon</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════
+       REVIEWS SECTION (LIGHT)
+       ════════════════════════════════════════════ -->
+  <section class="ae-reviews">
+    <div class="ae-reviews-inner">
+      <div class="ae-section-label">// Critical Acclaim</div>
+      <div class="ae-section-title">What Readers Are Saying About Erased</div>
+
+      <div class="ae-reviews-grid">
+        <!-- Featured Review -->
+        <div class="ae-review-card ae-featured">
+          <span class="ae-review-quote-mark">&ldquo;</span>
+          <div class="ae-review-text">
+            Teasing the idea of a future world driven by AI-powered cutting-edge technology, Edwards whisked me away from reality and dropped me into a world of imagination. The vivid depictions brought the scenes to life on the pages. Fans of young adult dystopian science fiction with a touch of conspiratorial intrigue will find Anders Edwards' Erased an enthralling read.
+          </div>
+          <div class="ae-review-source">
+            <span class="ae-review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span class="ae-review-dot"></span>
+            <span class="ae-review-name">Readers' Favorite</span>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="ae-review-card">
+          <span class="ae-review-quote-mark">&ldquo;</span>
+          <div class="ae-review-text">
+            Like the best dystopian novels, Erased is a testament to the genre's power to provoke a more nuanced examination of personal and societal values. It provides a harrowing look into a world where humanity is reduced to an algorithm, constantly quantified and analyzed for manipulation.
+          </div>
+          <div class="ae-review-source">
+            <span class="ae-review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span class="ae-review-dot"></span>
+            <span class="ae-review-name">Publishers Weekly · Editor's Choice</span>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="ae-review-card">
+          <span class="ae-review-quote-mark">&ldquo;</span>
+          <div class="ae-review-text">
+            This isn't just science fiction; it's a warning.
+          </div>
+          <div class="ae-review-source">
+            <span class="ae-review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span class="ae-review-dot"></span>
+            <span class="ae-review-name">Verified Reader</span>
+          </div>
+        </div>
+
+        <!-- Review 4 -->
+        <div class="ae-review-card">
+          <span class="ae-review-quote-mark">&ldquo;</span>
+          <div class="ae-review-text">
+            This is one of those books that make you stop and think long after you've finished the book.
+          </div>
+          <div class="ae-review-source">
+            <span class="ae-review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span class="ae-review-dot"></span>
+            <span class="ae-review-name">Verified Reader</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ae-award-row">
+        <div class="ae-award-icon">&#127942;</div>
+        <div>
+          <div class="ae-award-text-label">// Award Recognition</div>
+          <div class="ae-award-text-name">Wishing Shelf Finalist · Best Teen Book of 2025</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════
+       ABOUT SECTION (LIGHT)
+       ════════════════════════════════════════════ -->
+  <section class="ae-about">
+    <div class="ae-about-inner">
+      <div class="ae-about-left">
+        <div class="ae-section-label">// The Author</div>
+        <div class="ae-section-title">Anders Edwards</div>
+        <div class="ae-about-bio">
+          Anders Edwards grew up in Seattle but now calls Colorado home, where he lives with his spouse and three children. A lifelong daydreamer and lover of stories, Anders was captivated by tales of alternate worlds from an early age &mdash; with <em>The Giver</em> by Lois Lowry remaining his favorite book and a lasting source of inspiration.
+        </div>
+        <div class="ae-about-bio">
+          With his debut novel <em>Erased</em>, Anders explores the "what-ifs" of the future, blending his love for dystopian fiction with thought-provoking questions about society, technology, and human resilience.
+        </div>
+
+        <div class="ae-about-photo-wrap" style="margin-top: 24px;">
+          <img src="https://cdn.prod.website-files.com/69ab189d5e10a43085bcceb2/69ab284a6775fa221dace2c3_Headshot.png" alt="Anders Edwards">
+        </div>
+      </div>
+
+      <div class="ae-about-right">
+        <div class="ae-stat-block">
+          <div class="ae-stat-label">// Debut Novel</div>
+          <div class="ae-stat-value">Erased</div>
+          <div class="ae-stat-sub">Publishers Weekly Editor's Choice</div>
+        </div>
+        <div class="ae-stat-block">
+          <div class="ae-stat-label">// Based In</div>
+          <div class="ae-stat-value">Colorado</div>
+          <div class="ae-stat-sub">Originally from Seattle, WA</div>
+        </div>
+        <div class="ae-stat-block">
+          <div class="ae-stat-label">// Genre</div>
+          <div class="ae-stat-value">YA Dystopian</div>
+          <div class="ae-stat-sub">Sci-Fi · Thriller</div>
+        </div>
+        <div class="ae-inspiration-block">
+          <div class="ae-inspiration-label">// Inspiration</div>
+          <div class="ae-inspiration-text">"The Giver by Lois Lowry remains my favorite book and a source of inspiration."</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════
+       NEWSLETTER SECTION (LIGHT)
+       ════════════════════════════════════════════ -->
+  <section class="ae-newsletter">
+    <div class="ae-newsletter-inner">
+      <div class="ae-section-label">// Stay Connected</div>
+      <div class="ae-section-title">Join the Reader List</div>
+      <div class="ae-newsletter-desc">
+        Stay up-to-date on Erased, the upcoming novella <em>What Happened to Ava?</em>, and future releases. No spam &mdash; just news from the world of The Erased Series.
+      </div>
+
+      <div class="ae-newsletter-form-wrap">
+        <form action="https://andersedwards.us9.list-manage.com/subscribe/post" method="POST">
+          <div class="ae-form-row">
+            <input type="email" name="EMAIL" class="ae-form-input" placeholder="Enter your email..." required>
+            <button type="submit" class="ae-form-submit">Join the List</button>
+          </div>
+        </form>
+        <div class="ae-form-note">// No spam · Unsubscribe anytime</div>
+      </div>
+
+      <div class="ae-perks">
+        <span class="ae-perk">New Release Alerts</span>
+        <span class="ae-perk">Behind the Scenes</span>
+        <span class="ae-perk">Exclusive Updates</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════
+       FOOTER (DARK) WITH SOCIAL LINKS
+       ════════════════════════════════════════════ -->
+  <footer class="ae-footer">
+    <div class="ae-social-label">// Connect with Anders</div>
+    <div class="ae-social-links">
+      <!-- Bluesky -->
+      <a href="https://bsky.app/profile/andersedwards.com" class="ae-social-link" target="_blank" rel="noopener" aria-label="Bluesky" title="Bluesky">
+        <svg viewBox="0 0 600 530" xmlns="http://www.w3.org/2000/svg"><path d="M135.72 44.03C202.216 93.951 273.74 195.86 300 249.834c26.262-53.974 97.784-155.883 164.28-205.804C520.211-1.338 596-31.245 596 67.388c0 19.69-11.298 165.478-17.928 189.204-23.052 82.49-107.27 103.6-182.36 90.802 131.23 22.376 164.586 96.484 92.467 170.567C381.867 628.247 304.259 548.632 300.5 506.87c-1.494 20.883-4.145 42.306-12.842 57.727-31.24 55.407-86.79 50.837-119.358-46.636-67.911-22.379-159.307-8.312-182.36-90.802C179.23 403.466 167.932 257.678 167.932 237.988 167.932 139.356 243.72 -1.338 135.72 44.03Z" fill="currentColor"/></svg>
+      </a>
+      <!-- TikTok -->
+      <a href="https://www.tiktok.com/@andersedwardsauthor" class="ae-social-link" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.88-2.88 2.89 2.89 0 0 1 2.88-2.88c.28 0 .55.04.81.1v-3.52a6.37 6.37 0 0 0-.81-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.71a8.26 8.26 0 0 0 4.83 1.56V6.82a4.83 4.83 0 0 1-1.07-.13Z" fill="currentColor"/></svg>
+      </a>
+      <!-- Instagram -->
+      <a href="https://www.instagram.com/andersedwardsauthor" class="ae-social-link" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z" fill="currentColor"/></svg>
+      </a>
+      <!-- Threads -->
+      <a href="https://www.threads.net/@andersedwardsauthor" class="ae-social-link" target="_blank" rel="noopener" aria-label="Threads" title="Threads">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.773.787c-1.022-3.65-3.471-5.502-7.272-5.503h-.19c-2.58.044-4.582.935-5.952 2.648C5.06 7.164 4.363 9.464 4.34 12l.001.078c.047 5.013 2.729 8.07 7.283 8.072h.19c2.16-.044 3.876-.746 5.1-2.085.996-1.09 1.598-2.534 1.79-4.294-.872-.424-1.828-.708-2.84-.845-.422 1.636-1.425 2.664-2.95 3.026-.878.209-1.755.148-2.588-.175-1.694-.66-2.703-2.073-2.703-3.777 0-1.297.56-2.406 1.588-3.146.87-.626 1.98-.948 3.266-.948.84 0 1.648.124 2.41.372.048-1.06-.147-1.924-.584-2.575-.564-.84-1.502-1.266-2.79-1.266-1.022 0-1.922.255-2.604.741-.648.462-1.09 1.093-1.314 1.88l-2.687-.852c.357-1.227 1.088-2.243 2.175-3.023 1.113-.798 2.517-1.203 4.174-1.203 1.858 0 3.376.606 4.383 1.753.873 1 1.367 2.406 1.398 4.035h.012c1.468.394 2.756 1.025 3.762 1.855.028.023.043.055.07.079v.078c-.015 2.375-.67 4.407-1.943 6.042C19.522 22.36 16.383 23.976 12.186 24z" fill="currentColor"/></svg>
+      </a>
+    </div>
+    <div class="ae-footer-copy">&copy; 2025 Anders Edwards. All rights reserved.</div>
+  </footer>
+
+</body>
+</html>
