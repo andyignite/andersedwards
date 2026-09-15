@@ -1,0 +1,1900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Erased — A Dystopian Thriller by Anders Edwards</title>
+  <meta name="description" content="The government promised safety. Then kids started disappearing. Erased is the award-winning dystopian thriller by Anders Edwards. Available now on Amazon.">
+  <link rel="canonical" href="https://www.andersedwards.com/erased-landing">
+  <!-- Open Graph (critical for Facebook ad sharing) -->
+  <meta property="og:type" content="book">
+  <meta property="og:title" content="Erased — Award-Winning Dystopian Thriller by Anders Edwards">
+  <meta property="og:description" content="The government promised safety. Then kids started disappearing. Perfect for fans of The Giver, Black Mirror, and The Hunger Games.">
+  <meta property="og:url" content="https://www.andersedwards.com/erased-landing">
+  <meta property="og:image" content="https://www.andersedwards.com/images/erased-cover.jpg">
+  <meta property="og:site_name" content="Anders Edwards">
+  <meta property="book:author" content="Anders Edwards">
+  <meta property="book:isbn" content="979-8345952887">
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Erased — Award-Winning Dystopian Thriller">
+  <meta name="twitter:description" content="The government promised safety. Then kids started disappearing. Erased by Anders Edwards — available now on Amazon.">
+  <meta name="twitter:image" content="https://www.andersedwards.com/images/erased-cover.jpg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --dark: #0f1820;
+      --dark-mid: #152530;
+      --orange: #e05a2b;
+      --orange-hover: #c94a1f;
+      --teal: #4ecdc4;
+      --teal-dark: #2e7d7b;
+      --light-bg: #f5f1ec;
+      --text-dark: #2c2c3e;
+      --text-mid: #4a5568;
+      --text-light: #a0b0b8;
+      --border: #d4cfc8;
+      --white: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Rajdhani', Arial, Helvetica, sans-serif;
+      background: var(--light-bg);
+      color: var(--text-dark);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── FIXED NAV ── */
+    .ae-nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      height: 50px;
+      background: rgba(15, 24, 32, 0.97);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(78, 205, 196, 0.1);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 40px; z-index: 999;
+    }
+    .ae-nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18px; letter-spacing: 3px;
+      color: #e8f0ee; text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    .ae-nav-logo:hover { color: var(--teal); }
+    .ae-nav-links { display: flex; gap: 32px; align-items: center; }
+    .ae-nav-link {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 13px; letter-spacing: 2px;
+      color: rgba(255,255,255,0.7); text-transform: uppercase;
+      text-decoration: none; transition: color 0.3s ease;
+    }
+    .ae-nav-link:hover { color: var(--orange); }
+    .ae-nav-link.active { color: var(--orange); }
+    .ae-nav-toggle {
+      display: none; background: none; border: none;
+      color: #e8f0ee; font-size: 20px; cursor: pointer;
+    }
+
+    /* ── HERO (COMPACT, SIDE-BY-SIDE) ── */
+    .lp-hero {
+      margin-top: 50px;
+      position: relative;
+      background: linear-gradient(135deg, #0a1118 0%, #111d28 40%, #14261f 100%);
+      overflow: hidden;
+      border-bottom: 3px solid;
+      border-image: linear-gradient(90deg, transparent, var(--teal), transparent) 1;
+    }
+    .lp-hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(78,205,196,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(78,205,196,0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+      animation: heroGridScroll 20s linear infinite;
+    }
+    @keyframes heroGridScroll {
+      0% { background-position: 0 0; }
+      100% { background-position: 40px 40px; }
+    }
+    .lp-hero-scanlines {
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.10) 2px, rgba(0,0,0,0.10) 4px);
+      pointer-events: none; z-index: 2;
+    }
+    .lp-hero-glow-left {
+      position: absolute; left: -100px; top: 50%; transform: translateY(-50%);
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(78,205,196,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .lp-hero-glow-right {
+      position: absolute; right: -100px; top: 50%; transform: translateY(-50%);
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(224,90,43,0.10) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .lp-hero-inner {
+      position: relative; z-index: 5;
+      max-width: 1000px; margin: 0 auto;
+      display: flex; align-items: center; gap: 48px;
+      padding: 60px 40px 70px;
+    }
+    .lp-hero-left {
+      flex-shrink: 0; position: relative; text-align: center;
+    }
+    .lp-hero-cover {
+      display: block;
+      width: 240px; height: auto; border-radius: 4px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.6), 0 4px 16px rgba(0,0,0,0.4);
+      object-fit: contain;
+    }
+    .lp-hero-left::after {
+      content: ''; position: absolute; inset: -14px; border-radius: 8px;
+      box-shadow: 0 0 40px rgba(78,205,196,0.25), inset 0 0 20px rgba(78,205,196,0.05);
+      pointer-events: none;
+    }
+    .lp-hero-right { display: flex; flex-direction: column; gap: 16px; flex: 1; }
+    .lp-hero-tagline {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 4px;
+      color: var(--teal);
+      text-transform: uppercase;
+      opacity: 0.9;
+    }
+    .lp-hero-title {
+      font-family: 'Bebas Neue', Impact, sans-serif;
+      font-size: clamp(42px, 5.5vw, 64px);
+      letter-spacing: 4px;
+      color: #e8f0ee;
+      line-height: 0.95;
+      text-shadow: 0 0 40px rgba(78,205,196,0.2), 0 2px 4px rgba(0,0,0,0.8);
+    }
+    .lp-hero-subtitle {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 15px; font-weight: 300;
+      letter-spacing: 4px; color: #6a8a90;
+      text-transform: uppercase;
+    }
+    .lp-hero-comps {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 18px; font-weight: 600; font-style: italic;
+      color: var(--teal);
+      line-height: 1.5;
+    }
+    .lp-hero-comps strong { color: var(--white); font-style: normal; }
+    .lp-hero-desc {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 17px; font-weight: 400;
+      color: rgba(232,240,238,0.8); line-height: 1.7;
+      max-width: 480px;
+    }
+
+    /* Hero reviews pulled into light section */
+    .lp-hero-reviews-section {
+      background: var(--light-bg);
+      padding: 32px 20px;
+    }
+    .lp-hero-reviews {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .lp-hero-review {
+      flex: 1 1 260px;
+      max-width: 300px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+    }
+    .lp-hero-review-stars {
+      color: #f59e0b;
+      font-size: 13px;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+    .lp-hero-review-text {
+      font-size: 15px;
+      color: var(--text-mid);
+      line-height: 1.6;
+      font-style: italic;
+      margin-bottom: 8px;
+    }
+    .lp-hero-review-text mark {
+      background: linear-gradient(180deg, transparent 55%, rgba(224,90,43,0.15) 55%);
+      color: var(--text-dark);
+      font-weight: 700;
+      font-style: normal;
+    }
+    .lp-hero-review-src {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1px;
+      color: var(--teal-dark);
+      text-transform: uppercase;
+    }
+
+    /* Hero CTAs */
+    .lp-cta-group { display: flex; gap: 10px; flex-wrap: wrap; }
+    .lp-btn-primary {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--orange) 0%, var(--orange-hover) 100%);
+      color: var(--white);
+      font-family: 'Rajdhani', Arial, sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 14px 36px;
+      border-radius: 5px;
+      box-shadow: 0 6px 24px rgba(224,90,43,0.35);
+      transition: transform 0.15s, box-shadow 0.15s;
+      cursor: pointer;
+      border: none;
+      text-align: center;
+    }
+    .lp-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(224,90,43,0.45); }
+    .lp-btn-secondary {
+      display: inline-block;
+      background: transparent;
+      color: var(--white);
+      font-family: 'Rajdhani', Arial, sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 1px;
+      text-decoration: none;
+      padding: 14px 28px;
+      border-radius: 5px;
+      border: 2px solid rgba(255,255,255,0.2);
+      transition: border-color 0.2s, background 0.2s;
+      text-align: center;
+    }
+    .lp-btn-secondary:hover { border-color: var(--teal); background: rgba(78,205,196,0.08); }
+    .lp-btn-tertiary {
+      display: inline-block;
+      background: transparent;
+      color: var(--teal);
+      font-family: 'Rajdhani', Arial, sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      border: 1px solid rgba(78,205,196,0.3);
+      transition: border-color 0.2s, background 0.2s, color 0.2s;
+      text-align: center;
+      cursor: pointer;
+    }
+    .lp-btn-tertiary:hover { border-color: var(--teal); background: rgba(78,205,196,0.1); color: var(--white); }
+    .lp-shipping-note {
+      font-size: 13px;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .lp-shipping-note .lp-arrow-up {
+      display: inline-block;
+      font-size: 16px;
+      line-height: 1;
+      animation: bounceUp 1.5s ease-in-out infinite;
+    }
+    @keyframes bounceUp {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+
+    /* ── PRODUCT PHOTOS ── */
+    .lp-product-photos {
+      background: var(--dark);
+      padding: 48px 20px;
+      border-top: 1px solid rgba(78,205,196,0.1);
+      border-bottom: 1px solid rgba(78,205,196,0.1);
+    }
+    .lp-product-photos-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 24px;
+    }
+    .lp-product-img {
+      width: 240px;
+      height: auto;
+      border-radius: 4px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+    }
+
+    /* ── SOCIAL PROOF STRIP ── */
+    .lp-proof {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 28px 20px;
+    }
+    .lp-proof-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+    .lp-proof-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .lp-proof-item img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+    }
+    .lp-proof-item-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+    .lp-proof-item-sub {
+      font-size: 11px;
+      color: var(--text-mid);
+    }
+    .lp-proof-divider {
+      width: 1px;
+      height: 36px;
+      background: var(--border);
+    }
+    .lp-proof-stars { color: #f59e0b; font-size: 12px; }
+
+    /* ── DESCRIPTION ── */
+    .lp-desc {
+      padding: 48px 20px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .lp-section-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 4px;
+      color: var(--teal-dark);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .lp-section-title {
+      font-family: 'Bebas Neue', Impact, sans-serif;
+      font-size: 32px;
+      letter-spacing: 2px;
+      color: var(--text-dark);
+      margin-bottom: 20px;
+    }
+    .lp-desc p {
+      font-size: 16px;
+      color: var(--text-mid);
+      line-height: 1.75;
+      margin-bottom: 16px;
+    }
+    .lp-desc p strong { color: var(--text-dark); }
+    .lp-highlight { color: var(--orange); font-weight: 600; }
+    .lp-desc-divider {
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--orange), var(--teal));
+      margin: 28px 0;
+    }
+
+    /* ── MID-PAGE CTA ── */
+    .lp-mid-cta {
+      background: linear-gradient(135deg, rgba(224,90,43,0.06) 0%, rgba(78,205,196,0.04) 100%);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 32px 20px;
+      text-align: center;
+    }
+    .lp-mid-cta p {
+      font-size: 14px;
+      color: var(--text-mid);
+      margin-bottom: 16px;
+    }
+    .lp-mid-cta .lp-cta-group { justify-content: center; }
+
+    /* ── REVIEW CAROUSEL ── */
+    .lp-reviews {
+      background: var(--dark);
+      padding: 48px 0;
+      overflow: hidden;
+    }
+    .lp-reviews-header {
+      max-width: 900px;
+      margin: 0 auto 24px;
+      padding: 0 20px;
+    }
+    .lp-reviews .lp-section-label { color: var(--teal); }
+    .lp-reviews .lp-section-title { color: var(--white); }
+    .lp-carousel {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      padding: 0 20px 16px;
+      scrollbar-width: none;
+    }
+    .lp-carousel::-webkit-scrollbar { display: none; }
+    .lp-review-card {
+      flex: 0 0 290px;
+      scroll-snap-align: start;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 8px;
+      padding: 20px 18px;
+    }
+    .lp-review-card-stars {
+      color: #f59e0b;
+      font-size: 13px;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+    .lp-review-card-title {
+      font-family: 'Bebas Neue', Impact, sans-serif;
+      font-size: 16px;
+      letter-spacing: 1px;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+    .lp-review-card-text {
+      font-size: 14px;
+      color: var(--text-light);
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+    .lp-review-card-text mark {
+      background: transparent;
+      color: var(--teal);
+      font-weight: 600;
+    }
+    .lp-review-card-source {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.5);
+    }
+    .lp-platform-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 3px;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .lp-platform-badge.amazon { background: rgba(255,153,0,0.15); color: #ff9900; }
+    .lp-platform-badge.goodreads { background: rgba(135,100,69,0.2); color: #d4a574; }
+    .lp-platform-badge.editorial { background: rgba(78,205,196,0.15); color: var(--teal); }
+    .lp-platform-badge.netgalley { background: rgba(78,205,196,0.1); color: #8cb8b4; }
+    .lp-carousel-hint {
+      text-align: center;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px;
+      color: rgba(255,255,255,0.7);
+      letter-spacing: 1px;
+      margin-top: 8px;
+    }
+
+    /* ── ABOUT AUTHOR (brief) ── */
+    .lp-author {
+      padding: 44px 20px;
+      max-width: 720px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .lp-author-photo {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 16px;
+      border: 3px solid var(--border);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .lp-author p {
+      font-size: 15px;
+      color: var(--text-mid);
+      line-height: 1.7;
+    }
+
+    /* ── RESOURCES SECTION ── */
+    .lp-resources {
+      background: var(--light-bg);
+      padding: 60px 20px;
+    }
+    .lp-resources-inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .lp-resources .lp-section-label { color: var(--teal-dark); }
+    .lp-resources .lp-section-title { color: var(--text-dark); }
+
+    .lp-stat-callout {
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
+      padding: 28px 32px; border-radius: 6px;
+      border-left: 4px solid var(--teal);
+      margin-bottom: 32px;
+    }
+    .lp-stat-number {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 36px; color: var(--teal);
+      letter-spacing: 2px; line-height: 1;
+    }
+    .lp-stat-desc {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 15px; color: rgba(232,240,238,0.7);
+      line-height: 1.6; margin-top: 6px;
+    }
+    .lp-book-solution {
+      font-size: 17px; color: var(--text-mid);
+      line-height: 1.8; margin-bottom: 36px;
+    }
+    .lp-book-solution em {
+      color: var(--text-dark); font-style: italic;
+    }
+
+    .lp-convo-starters {
+      background: #faf7f2; border: 1px solid #e8ddd0;
+      border-radius: 6px; padding: 32px; margin-bottom: 36px;
+    }
+    .lp-convo-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px; letter-spacing: 2px;
+      color: var(--text-dark); margin-bottom: 8px; text-align: center;
+    }
+    .lp-convo-subtitle {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px; letter-spacing: 2px;
+      color: var(--teal-dark); text-transform: uppercase;
+      text-align: center; margin-bottom: 20px;
+    }
+    .lp-convo-list {
+      list-style: none; padding: 0; margin: 0;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+    }
+    .lp-convo-item {
+      font-size: 15px; color: var(--text-mid);
+      line-height: 1.6; padding: 14px 16px;
+      background: #fff; border-radius: 4px;
+      border-left: 3px solid var(--teal);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .lp-convo-item strong { color: var(--teal-dark); }
+
+    .lp-guide-signup {
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
+      border-radius: 8px; padding: 40px;
+      text-align: center; position: relative;
+      overflow: hidden;
+    }
+    .lp-guide-signup::before {
+      content: ''; position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(78,205,196,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(78,205,196,0.04) 1px, transparent 1px);
+      background-size: 40px 40px; pointer-events: none;
+    }
+    .lp-guide-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px; letter-spacing: 3px;
+      color: var(--teal); text-transform: uppercase;
+      margin-bottom: 8px; position: relative;
+    }
+    .lp-guide-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 32px; letter-spacing: 3px;
+      color: #e8f0ee; margin-bottom: 12px;
+      position: relative;
+    }
+    .lp-guide-desc {
+      font-size: 16px; color: rgba(232,240,238,0.7);
+      line-height: 1.7; max-width: 500px;
+      margin: 0 auto 24px; position: relative;
+    }
+    .lp-guide-form {
+      display: flex; gap: 0; max-width: 460px;
+      margin: 0 auto; position: relative;
+    }
+    .lp-guide-input {
+      flex: 1; padding: 14px 18px;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 15px; font-weight: 500;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(78,205,196,0.3);
+      border-right: none; border-radius: 4px 0 0 4px;
+      color: #e8f0ee; outline: none;
+      transition: border-color 0.3s;
+    }
+    .lp-guide-input::placeholder { color: rgba(232,240,238,0.4); }
+    .lp-guide-input:focus { border-color: var(--teal); }
+    .lp-guide-btn {
+      padding: 14px 24px;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 12px; letter-spacing: 1px; text-transform: uppercase;
+      background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+      color: #fff; border: 1px solid var(--teal);
+      border-radius: 0 4px 4px 0; cursor: pointer;
+      transition: all 0.3s; white-space: nowrap;
+    }
+    .lp-guide-btn:hover {
+      background: linear-gradient(135deg, var(--teal-dark), #1a5f5e);
+    }
+    .lp-guide-note {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 10px; color: rgba(232,240,238,0.4);
+      letter-spacing: 1px; margin-top: 12px; position: relative;
+    }
+    .lp-guide-success {
+      display: none; color: var(--teal);
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 13px; letter-spacing: 1px;
+      position: relative;
+    }
+    .lp-guide-error {
+      display: none; color: #e05a5a;
+      font-size: 13px; margin-top: 8px; position: relative;
+    }
+
+    /* ── FINAL CTA ── */
+    .lp-final-cta {
+      background: linear-gradient(165deg, #0a1118 0%, #152530 50%, #14261f 100%);
+      padding: 52px 20px;
+      text-align: center;
+    }
+    .lp-final-cta .lp-section-title { color: var(--white); margin-bottom: 8px; }
+    .lp-final-cta-sub {
+      font-size: 15px;
+      color: var(--text-light);
+      margin-bottom: 24px;
+    }
+    .lp-final-cta .lp-cta-group { justify-content: center; }
+
+    /* ── FOOTER ── */
+    .lp-footer {
+      background: var(--dark);
+      padding: 20px;
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .lp-footer p {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 10px;
+      color: #556570;
+      letter-spacing: 1px;
+    }
+    .lp-footer a { color: var(--teal); text-decoration: none; }
+
+    /* ── STICKY MOBILE CTA ── */
+    .lp-sticky {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(15,24,32,0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 10px 16px;
+      z-index: 100;
+      border-top: 1px solid rgba(78,205,196,0.15);
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.3);
+    }
+    .lp-sticky-inner {
+      display: flex;
+      gap: 10px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    .lp-sticky .lp-btn-primary {
+      flex: 1;
+      padding: 12px 16px;
+      font-size: 14px;
+      letter-spacing: 1px;
+    }
+    .lp-sticky .lp-btn-secondary {
+      flex: 0 0 auto;
+      padding: 12px 18px;
+      font-size: 13px;
+      border-color: rgba(255,255,255,0.15);
+    }
+    .lp-sticky.visible { display: block; }
+
+    @keyframes modalIn { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    .lp-modal-close {
+      display: block;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-mid);
+      cursor: pointer;
+      padding: 6px;
+      background: none;
+      border: none;
+      font-family: 'Rajdhani', Arial, sans-serif;
+    }
+    .lp-modal-close:hover { color: var(--text-dark); }
+
+    /* ── CHECKOUT MODAL ── */
+    .lp-co-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lp-co-overlay.open { display: flex; }
+    .lp-co-modal {
+      background: var(--light-bg);
+      border-radius: 10px;
+      max-width: 480px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+      animation: modalIn 0.2s ease-out;
+    }
+    .lp-co-header {
+      background: var(--dark);
+      padding: 20px 24px 16px;
+      text-align: center;
+      border-radius: 10px 10px 0 0;
+    }
+    .lp-co-header h3 {
+      font-family: 'Bebas Neue', Impact, sans-serif;
+      font-size: 24px;
+      letter-spacing: 2px;
+      color: var(--white);
+    }
+    .lp-co-header p {
+      font-size: 13px;
+      color: var(--text-light);
+      margin-top: 4px;
+    }
+    .lp-co-body { padding: 24px; }
+    .lp-co-cover {
+      display: block;
+      width: auto;
+      height: 180px;
+      object-fit: contain;
+      margin: 0 auto 20px;
+      border-radius: 4px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    }
+    .lp-co-format-toggle {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .lp-co-format-btn {
+      flex: 1;
+      padding: 12px;
+      border: 2px solid var(--border);
+      background: var(--white);
+      color: var(--text-dark);
+      font-family: 'Rajdhani', Arial, sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+    .lp-co-format-btn:hover { border-color: var(--orange); }
+    .lp-co-format-btn.active {
+      border-color: var(--orange);
+      background: linear-gradient(135deg, rgba(224,90,43,0.06), rgba(78,205,196,0.03));
+      box-shadow: 0 2px 8px rgba(224,90,43,0.12);
+    }
+    .lp-co-format-price {
+      display: block;
+      font-family: 'Bebas Neue', Impact, sans-serif;
+      font-size: 22px;
+      letter-spacing: 1px;
+      color: var(--orange);
+      margin-top: 2px;
+    }
+    .lp-co-format-btn.active .lp-co-format-price { color: var(--orange); }
+    .lp-co-format-btn:not(.active) .lp-co-format-price { color: var(--text-mid); }
+
+    .lp-co-includes {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 16px;
+      margin-bottom: 16px;
+      background: var(--white);
+    }
+    .lp-co-includes-title {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 10px; letter-spacing: 2px;
+      color: var(--teal-dark); text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .lp-co-includes-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 12px;
+    }
+    .lp-co-includes-list li {
+      font-size: 13px;
+      color: var(--text-mid);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .lp-co-includes-list li::before {
+      content: '✓';
+      color: var(--teal);
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .lp-co-checkout-btn {
+      display: block;
+      width: 100%;
+      padding: 16px 24px;
+      background: linear-gradient(135deg, var(--orange), var(--orange-hover));
+      color: var(--white);
+      font-family: 'Rajdhani', Arial, sans-serif;
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-align: center;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      box-shadow: 0 6px 24px rgba(224,90,43,0.35);
+      transition: transform 0.15s, box-shadow 0.15s;
+      margin-bottom: 12px;
+    }
+    .lp-co-checkout-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(224,90,43,0.45); }
+
+    .lp-co-trust {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .lp-co-trust-item {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1px;
+      color: var(--text-light);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .lp-co-trust-item::before {
+      content: '✦';
+      color: var(--orange);
+      font-size: 8px;
+    }
+
+    @media (max-width: 680px) {
+      .lp-co-modal { max-height: 95vh; }
+      .lp-co-includes-list { grid-template-columns: 1fr; }
+    }
+
+    /* ── CHAPTER 1 MODAL ── */
+    .lp-ch1-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lp-ch1-overlay.open { display: flex; }
+    .lp-ch1-modal {
+      background: var(--light-bg);
+      border-radius: 10px;
+      max-width: 520px;
+      width: 100%;
+      max-height: 90vh;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+      animation: modalIn 0.2s ease-out;
+      display: flex;
+      flex-direction: column;
+    }
+    .lp-ch1-header {
+      background: var(--dark);
+      padding: 20px 24px 16px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .lp-ch1-header h3 {
+      font-family: 'Bebas Neue', Impact, sans-serif;
+      font-size: 24px;
+      letter-spacing: 2px;
+      color: var(--white);
+    }
+    .lp-ch1-header p {
+      font-size: 13px;
+      color: var(--text-light);
+      margin-top: 4px;
+    }
+
+    /* Email capture form */
+    .lp-ch1-form-body {
+      padding: 28px 24px;
+      text-align: center;
+    }
+    .lp-ch1-form-body p {
+      font-size: 15px;
+      color: var(--text-mid);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    .lp-ch1-input-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .lp-ch1-input {
+      flex: 1;
+      padding: 12px 16px;
+      border: 2px solid var(--border);
+      border-radius: 5px;
+      font-family: 'Rajdhani', Arial, sans-serif;
+      font-size: 15px;
+      color: var(--text-dark);
+      background: var(--white);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .lp-ch1-input:focus { border-color: var(--teal); }
+    .lp-ch1-input::placeholder { color: var(--text-light); }
+    .lp-ch1-submit {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--orange) 0%, var(--orange-hover) 100%);
+      color: var(--white);
+      font-family: 'Rajdhani', Arial, sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 12px 24px;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(224,90,43,0.3);
+      transition: transform 0.15s, box-shadow 0.15s;
+      white-space: nowrap;
+    }
+    .lp-ch1-submit:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(224,90,43,0.4); }
+    .lp-ch1-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .lp-ch1-error {
+      font-size: 13px;
+      color: var(--orange);
+      margin-top: 8px;
+      display: none;
+    }
+    .lp-ch1-privacy {
+      font-size: 11px;
+      color: var(--text-light);
+      margin-top: 12px;
+    }
+
+    /* Reader view (shown after email submit) */
+    .lp-ch1-reader {
+      display: none;
+      flex: 1;
+      overflow-y: auto;
+      padding: 32px 28px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .lp-ch1-reader-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: var(--teal-dark);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .lp-ch1-reader-title {
+      font-family: 'Bebas Neue', Impact, sans-serif;
+      font-size: 28px;
+      letter-spacing: 2px;
+      color: var(--text-dark);
+      margin-bottom: 16px;
+    }
+    .lp-ch1-reader p {
+      font-size: 15px;
+      color: var(--text-mid);
+      line-height: 1.8;
+      margin-bottom: 14px;
+    }
+    .lp-ch1-reader .lp-ch1-divider {
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--orange), var(--teal));
+      margin: 28px 0;
+    }
+    .lp-ch1-reader-cta {
+      text-align: center;
+      padding: 28px 0 8px;
+      border-top: 1px solid var(--border);
+      margin-top: 28px;
+    }
+    .lp-ch1-reader-cta p {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 14px;
+    }
+    .lp-ch1-close-bar {
+      flex-shrink: 0;
+      padding: 12px 24px;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      background: var(--light-bg);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 680px) {
+      .lp-hero-inner {
+        flex-direction: column; text-align: center;
+        padding: 40px 20px 50px; gap: 32px;
+      }
+      .lp-hero-cover { width: 180px; margin: 0 auto; }
+      .lp-hero-right { align-items: center; text-align: center; gap: 12px; }
+      .lp-hero-tagline { font-size: 10px; }
+      .lp-hero-title { font-size: 42px; }
+      .lp-hero-comps { font-size: 14px; }
+      .lp-hero-desc { max-width: 100%; }
+      .lp-cta-group { flex-direction: column; align-items: center; width: 100%; }
+      .lp-btn-primary, .lp-btn-secondary { width: 100%; max-width: 320px; }
+      .lp-shipping-note { justify-content: center; font-size: 12px; }
+
+      /* Reviews section mobile fix */
+      .lp-hero-reviews-section { padding: 24px 16px; }
+      .lp-hero-reviews { flex-direction: column; align-items: stretch; gap: 12px; }
+      .lp-hero-review { max-width: 100%; flex: none; }
+
+      /* Trust strip */
+      .lp-proof { padding: 20px 16px; }
+      .lp-proof-divider { display: none; }
+      .lp-proof-inner { flex-direction: column; align-items: center; gap: 16px; }
+
+      /* Description */
+      .lp-desc { padding: 32px 16px; }
+      .lp-desc p { font-size: 15px; }
+
+      /* Mid CTA */
+      .lp-mid-cta { padding: 24px 16px; }
+
+      /* Review carousel */
+      .lp-review-card { flex: 0 0 270px; }
+      .lp-carousel { padding: 0 16px 16px; }
+
+      /* Author */
+      .lp-author { padding: 32px 16px; }
+      .lp-author-photo { width: 80px; height: 80px; }
+
+      /* Resources */
+      .lp-resources { padding: 40px 16px; }
+      .lp-convo-list { grid-template-columns: 1fr; }
+      .lp-guide-signup { padding: 28px 20px; }
+      .lp-guide-form { flex-direction: column; }
+      .lp-guide-input { border-right: 1px solid rgba(78,205,196,0.3); border-radius: 4px; }
+      .lp-guide-btn { border-radius: 4px; }
+
+      /* Product photos */
+      .lp-product-photos { padding: 32px 16px; }
+      .lp-product-photos-inner { gap: 12px; }
+      .lp-product-img { width: 30%; }
+
+      /* Giveaway */
+      #giveawayFormWrap div[style*="display:flex"] { flex-direction: column !important; }
+      #giveawayFormWrap input[type="email"] { border-right: 2px solid var(--border) !important; border-radius: 5px !important; }
+      #giveawayFormWrap button[type="submit"] { border-radius: 5px !important; }
+
+      /* Final CTA */
+      .lp-final-cta { padding: 36px 16px; }
+
+      /* Ch1 modal */
+      .lp-ch1-modal { max-height: 95vh; }
+      .lp-ch1-input-row { flex-direction: column; }
+      .lp-ch1-reader { padding: 24px 20px; }
+      .lp-btn-tertiary { width: 100%; max-width: 320px; }
+    }
+
+    @media (max-width: 768px) {
+      .lp-footer { padding-bottom: 72px; }
+      .ae-nav { padding: 0 20px; }
+      .ae-nav-links {
+        position: fixed; top: 50px; left: 0; right: 0;
+        flex-direction: column; gap: 0;
+        background: rgba(15, 24, 32, 0.98);
+        max-height: 0; overflow: hidden;
+        transition: max-height 0.3s ease;
+      }
+      .ae-nav-links.open { max-height: 400px; }
+      .ae-nav-link {
+        padding: 16px 20px;
+        border-bottom: 1px solid rgba(78, 205, 196, 0.1);
+        width: 100%;
+      }
+      .ae-nav-toggle { display: block; }
+    }
+
+    @media (min-width: 681px) {
+      .lp-hero-cover { width: 240px; }
+      .lp-hero-left::after { display: block; }
+    }
+  </style>
+  <!-- Meta Pixel -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('set', 'autoConfig', false, '2342278186299292');
+  fbq('init', '2342278186299292');
+  fbq('track', 'PageView');
+  fbq('track', 'ViewContent', {
+    content_name: 'Erased',
+    content_category: 'Book',
+    content_type: 'product',
+    value: 0.05,
+    currency: 'USD'
+  });
+  </script>
+  <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2342278186299292&ev=PageView&noscript=1"/></noscript>
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Book",
+    "name": "Erased",
+    "author": { "@type": "Person", "name": "Anders Edwards", "url": "https://www.andersedwards.com" },
+    "bookFormat": "https://schema.org/Paperback",
+    "isbn": "979-8345952887",
+    "genre": ["Young Adult", "Dystopian", "Science Fiction", "Thriller"],
+    "inLanguage": "en",
+    "description": "Seph lives in a world meticulously engineered for efficiency. Every decision is optimized by the nano chip embedded beneath his skin. As he unravels the truth behind NexTech, he discovers a plan far darker than he could have imagined.",
+    "image": "https://www.andersedwards.com/images/erased-cover.jpg",
+    "url": "https://www.andersedwards.com/erased-landing",
+    "offers": [
+      {
+        "@type": "Offer",
+        "price": "20.00",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://www.amazon.com/dp/B0F95QST3F/"
+      }
+    ],
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "5",
+      "bestRating": "5",
+      "ratingCount": "50"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="ae-nav">
+    <a href="/" class="ae-nav-logo">Anders Edwards</a>
+    <button class="ae-nav-toggle">&#9776;</button>
+    <div class="ae-nav-links">
+      <a href="/kf" class="ae-nav-link">Kingdom Forge</a>
+      <a href="/erased-landing" class="ae-nav-link active">Erased</a>
+      <a href="/#ae-reviews" class="ae-nav-link">Reviews</a>
+      <a href="/#ae-about" class="ae-nav-link">About</a>
+      <a href="/shop" class="ae-nav-link">Shop</a>
+    </div>
+  </nav>
+
+  <!-- ═══ HERO (KF-STYLE: COVER LEFT, INFO RIGHT) ═══ -->
+  <section class="lp-hero" id="top">
+    <div class="lp-hero-grid"></div>
+    <div class="lp-hero-scanlines"></div>
+    <div class="lp-hero-glow-left"></div>
+    <div class="lp-hero-glow-right"></div>
+
+    <div class="lp-hero-inner">
+      <!-- Left: Book Cover -->
+      <div class="lp-hero-left">
+        <img src="images/erased-cover.jpg" alt="Erased by Anders Edwards — Award-winning dystopian thriller" class="lp-hero-cover" width="240" loading="eager">
+      </div>
+
+      <!-- Right: Title, Description, CTAs -->
+      <div class="lp-hero-right">
+        <div class="lp-hero-tagline">// Award-Winning Dystopian Thriller</div>
+        <h1 class="lp-hero-title">Erased</h1>
+        <div class="lp-hero-subtitle">By Anders Edwards</div>
+        <p class="lp-hero-comps">Perfect for fans of <strong>The Giver</strong>, <strong>Black Mirror</strong>, and <strong>The Hunger Games</strong></p>
+        <p class="lp-hero-desc">In a world where your entire identity can be wiped away in an instant, one teenager discovers the terrifying truth about what it means to be erased.</p>
+
+        <p style="font-size:14px;color:#f59e0b;font-weight:600;letter-spacing:1px;">&#9733;&#9733;&#9733;&#9733;&#9733; <span style="color:rgba(232,240,238,0.8);">50+ Five-Star Reviews</span></p>
+        <div class="lp-cta-group">
+          <a href="https://www.amazon.com/dp/B0F95QST3F/" class="lp-btn-primary" target="_blank" rel="noopener" onclick="if(typeof fbq==='function')fbq('track','AddToCart',{content_name:'Erased',content_type:'product',content_ids:['erased']});">Buy on Amazon</a>
+        </div>
+        <p class="lp-shipping-note">Available in paperback, hardcover, eBook &amp; audio</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ HERO REVIEWS (LIGHT BG) ═══ -->
+  <section class="lp-hero-reviews-section">
+    <div class="lp-hero-reviews">
+      <div class="lp-hero-review">
+        <div class="lp-hero-review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="lp-hero-review-text">&ldquo;A <mark>chilling dystopian thriller</mark> that feels frighteningly real.&rdquo;</div>
+        <div class="lp-hero-review-src">Publishers Weekly &middot; Editor's Pick</div>
+      </div>
+      <div class="lp-hero-review">
+        <div class="lp-hero-review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="lp-hero-review-text">&ldquo;This isn't just science fiction; <mark>it's a warning.</mark>&rdquo;</div>
+        <div class="lp-hero-review-src">Amazon &middot; Verified Purchase</div>
+      </div>
+      <div class="lp-hero-review">
+        <div class="lp-hero-review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="lp-hero-review-text">&ldquo;<mark>So realistic, it's scary.</mark>&rdquo;</div>
+        <div class="lp-hero-review-src">Sharon Lopez &middot; Amazon</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ TRUST STRIP ═══ -->
+  <section class="lp-proof">
+    <div class="lp-proof-inner">
+      <div class="lp-proof-item">
+        <img src="images/wishing-shelf-medal.png" alt="Wishing Shelf" width="44" height="44">
+        <div>
+          <div class="lp-proof-item-text">Wishing Shelf Finalist</div>
+          <div class="lp-proof-item-sub">Best Teen Book 2025</div>
+        </div>
+      </div>
+      <div class="lp-proof-divider"></div>
+      <div class="lp-proof-item">
+        <div>
+          <div class="lp-proof-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <div class="lp-proof-item-text">Publishers Weekly</div>
+          <div class="lp-proof-item-sub">BookLife Editor's Pick</div>
+        </div>
+      </div>
+      <div class="lp-proof-divider"></div>
+      <div class="lp-proof-item">
+        <div>
+          <div class="lp-proof-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <div class="lp-proof-item-text">Readers' Favorite</div>
+          <div class="lp-proof-item-sub">5-Star Review</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ BOOK DESCRIPTION ═══ -->
+  <section class="lp-desc">
+    <div class="lp-section-label">About the Book</div>
+    <div class="lp-section-title">Erased</div>
+
+    <p>Seph lives in a world meticulously engineered for efficiency, where every decision is optimized by the <span class="lp-highlight">nano chip embedded beneath his skin</span>. When he lands his dream job at NexTech &mdash; the corporation behind the chips &mdash; he discovers a plan <span class="lp-highlight">far darker than he could have imagined</span>, one that threatens to strip away the last remnants of free will.</p>
+
+    <p>In a society where every movement is tracked, every emotion analyzed, and every relationship predetermined, <span class="lp-highlight">rebellion isn't just dangerous &mdash; it's nearly impossible</span>. Seph must decide: <strong>will he play by the rules, or risk everything to rewrite them?</strong></p>
+
+  </section>
+
+  <!-- ═══ PRODUCT PHOTOS ═══ -->
+  <section class="lp-product-photos">
+    <div class="lp-product-photos-inner">
+      <img src="images/erased-hardcover-front.jpg" alt="Erased hardcover — front cover" class="lp-product-img" loading="lazy">
+      <img src="images/erased-hardcover-spine.jpg" alt="Erased hardcover — spine" class="lp-product-img" loading="lazy">
+      <img src="images/erased-hardcover-back.jpg" alt="Erased hardcover — back cover" class="lp-product-img" loading="lazy">
+    </div>
+    <div style="text-align:center;margin-top:28px;">
+      <a href="#" class="lp-btn-tertiary" onclick="openCh1(event)" style="color:var(--teal);border-color:rgba(78,205,196,0.3);">Read Chapter 1 Free</a>
+    </div>
+  </section>
+
+  <!-- ═══ REVIEW CAROUSEL ═══ -->
+  <section class="lp-reviews">
+    <div class="lp-reviews-header">
+      <div class="lp-section-label">Reader Reviews</div>
+      <div class="lp-section-title">What Readers Are Saying</div>
+    </div>
+
+    <div class="lp-carousel" id="reviewCarousel">
+
+      <div class="lp-review-card">
+        <div class="lp-review-card-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="lp-review-card-title">Pulse-Pounding Dystopian Thriller</div>
+        <div class="lp-review-card-text">Anders Edwards delivers a gripping dystopian thriller that feels both <mark>futuristic and unsettlingly close to reality</mark>. The moral questions linger long after the final page.</div>
+        <div class="lp-review-card-source">
+          <span class="lp-platform-badge amazon">Amazon</span> Verified Purchase
+        </div>
+      </div>
+
+      <div class="lp-review-card">
+        <div class="lp-review-card-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="lp-review-card-title">A Gripping, Anxiety-Inducing Ride</div>
+        <div class="lp-review-card-text">The tension is the natural result of a <mark>chillingly plausible dystopia</mark> where a single corporation controls society through implanted chips. If you like your dystopias smart and terrifyingly relevant, don't miss this.</div>
+        <div class="lp-review-card-source">
+          <span class="lp-platform-badge goodreads">Goodreads</span> Alex Brown
+        </div>
+      </div>
+
+      <div class="lp-review-card">
+        <div class="lp-review-card-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="lp-review-card-title">Tech Version of The Handmaid's Tale</div>
+        <div class="lp-review-card-text">I am not a typical reader of young adult or dystopia, but <mark>I have to admit this book got me</mark>. A version of Handmaid's Tale for young readers and those in technology.</div>
+        <div class="lp-review-card-source">
+          <span class="lp-platform-badge amazon">Amazon</span> Verified Purchase
+        </div>
+      </div>
+
+      <div class="lp-review-card">
+        <div class="lp-review-card-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="lp-review-card-title">Absolutely Gripping</div>
+        <div class="lp-review-card-text">Fans of The Giver and Scythe will love the intense world-building and thought-provoking themes. <mark>A smart, fast-paced, and emotionally engaging dystopian novel</mark> that deserves far more attention.</div>
+        <div class="lp-review-card-source">
+          <span class="lp-platform-badge goodreads">Goodreads</span> Jennifer &middot; 113 reviews
+        </div>
+      </div>
+
+      <div class="lp-review-card">
+        <div class="lp-review-card-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="lp-review-card-title">Eerily Familiar</div>
+        <div class="lp-review-card-text">Anders Edwards crafts a world <mark>so eerily familiar that it's impossible not to draw comparisons to our own technological trajectory</mark>. I was hooked from the opening pages.</div>
+        <div class="lp-review-card-source">
+          <span class="lp-platform-badge amazon">Amazon</span> Kaylee &middot; Verified
+        </div>
+      </div>
+
+      <div class="lp-review-card">
+        <div class="lp-review-card-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="lp-review-card-title">A Compelling and Frightening Tale</div>
+        <div class="lp-review-card-text">Just know it is <mark>filled with page turning anxiety that grabs you in a choke hold until the last page</mark>. Intriguing characters, unlikely heroes. A great book that I highly recommend.</div>
+        <div class="lp-review-card-source">
+          <span class="lp-platform-badge amazon">Amazon</span> Lafmore &middot; Verified
+        </div>
+      </div>
+
+      <div class="lp-review-card">
+        <div class="lp-review-card-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="lp-review-card-title">Don't Miss This Book!</div>
+        <div class="lp-review-card-text">This is a book of fiction, but <mark>it couldn't be more timely</mark>. We're going to have to find our moral compass and decide how much we want AI to make decisions for us.</div>
+        <div class="lp-review-card-source">
+          <span class="lp-platform-badge amazon">Amazon</span> C.J. Shane
+        </div>
+      </div>
+
+      <div class="lp-review-card">
+        <div class="lp-review-card-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="lp-review-card-title">Dystopian? Or Near Future?</div>
+        <div class="lp-review-card-text">Erased does an amazing job depicting a world <mark>EERILY similar to our own</mark>, where each aspect of our lives are monitored and &quot;optimized&quot; but there is sinister work under the surface.</div>
+        <div class="lp-review-card-source">
+          <span class="lp-platform-badge amazon">Amazon</span> Caleb Walters &middot; Verified
+        </div>
+      </div>
+
+      <div class="lp-review-card">
+        <div class="lp-review-card-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="lp-review-card-title">5/5 Stars</div>
+        <div class="lp-review-card-text">This book was thought provoking, and <mark>frankly downright scary at times</mark>. It had me contemplating the technology around us with an even more critical eye. 5/5 stars.</div>
+        <div class="lp-review-card-source">
+          <span class="lp-platform-badge goodreads">Goodreads</span> Olivia-Marie
+        </div>
+      </div>
+
+      <div class="lp-review-card">
+        <div class="lp-review-card-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="lp-review-card-title">An Enthralling Read</div>
+        <div class="lp-review-card-text"><mark>Edwards whisked me away from reality</mark> and dropped me into a world of imagination. Through themes of surveillance, control, freedom, family, love, rebellion, and more.</div>
+        <div class="lp-review-card-source">
+          <span class="lp-platform-badge editorial">Editorial</span> Readers' Favorite
+        </div>
+      </div>
+
+      <div class="lp-review-card">
+        <div class="lp-review-card-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="lp-review-card-title">Truly Thought Provoking</div>
+        <div class="lp-review-card-text">The idea that we all could have trackers that not only track, but can control is so scary. <mark>Being able to feel negative feelings and make choices for ourselves is what makes us human.</mark></div>
+        <div class="lp-review-card-source">
+          <span class="lp-platform-badge goodreads">Goodreads</span> Kristen Moura
+        </div>
+      </div>
+
+      <div class="lp-review-card">
+        <div class="lp-review-card-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="lp-review-card-title">Loved It!</div>
+        <div class="lp-review-card-text">Such a fun read that also <mark>really makes you think</mark>. I couldn't put it down! If you're into Divergent or The Giver, you'll enjoy this too. Definitely recommend!</div>
+        <div class="lp-review-card-source">
+          <span class="lp-platform-badge amazon">Amazon</span> Brian
+        </div>
+      </div>
+
+      <div class="lp-review-card">
+        <div class="lp-review-card-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="lp-review-card-title">Handmaid's Tale in Tech Form</div>
+        <div class="lp-review-card-text">A great YA book for those who want a Handmaid's Tale but in Tech form. <mark>Anders knows his technology</mark> and it shows. Easy and fun read.</div>
+        <div class="lp-review-card-source">
+          <span class="lp-platform-badge goodreads">Goodreads</span> Leia Kay &middot; Author
+        </div>
+      </div>
+
+      <div class="lp-review-card">
+        <div class="lp-review-card-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="lp-review-card-title">Absolutely Excellent</div>
+        <div class="lp-review-card-text">The dystopian nature was <mark>adjacent to current life</mark> so it made me pause and think quite a few times. Well written with real investment in the characters. Excellent book!</div>
+        <div class="lp-review-card-source">
+          <span class="lp-platform-badge goodreads">Goodreads</span> Jordan
+        </div>
+      </div>
+
+      <div class="lp-review-card">
+        <div class="lp-review-card-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="lp-review-card-title">Loved It</div>
+        <div class="lp-review-card-text">The book examines the <mark>intersection of technology and humanity</mark> and offers a poignant narrative that questions the true cost of a controlled utopia. Really well done.</div>
+        <div class="lp-review-card-source">
+          <span class="lp-platform-badge amazon">Amazon</span> Tina M.
+        </div>
+      </div>
+
+      <div class="lp-review-card">
+        <div class="lp-review-card-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="lp-review-card-title">Classic Dystopian Themes</div>
+        <div class="lp-review-card-text">Classic dystopian themes with a <mark>relatable coming-of-age arc</mark> and just enough romance to keep things grounded.</div>
+        <div class="lp-review-card-source">
+          <span class="lp-platform-badge netgalley">NetGalley</span> NetGalley Review
+        </div>
+      </div>
+
+    </div>
+    <div class="lp-carousel-hint">&#8592; Swipe to read more reviews &#8594;</div>
+  </section>
+
+  <!-- ═══ AUTHOR ═══ -->
+  <section class="lp-author">
+    <img src="images/headshot.png" alt="Anders Edwards" class="lp-author-photo" width="100" height="100" loading="lazy">
+    <div class="lp-section-label">The Author</div>
+    <div class="lp-section-title">Anders Edwards</div>
+    <p>Anders Edwards grew up in Seattle and now calls Colorado home, where he lives with his spouse and three children. Before becoming a writer, Anders spent over a decade working with 6th&ndash;12th grade students and another decade in tech &mdash; a combination that gave him a front-row seat to how technology shapes young lives. Inspired by <em>The Giver</em> and stories of alternate worlds, he left his career to write the kind of book he wished existed when he was young, one that asks hard questions about the technology we trust with our lives.</p>
+  </section>
+
+  <!-- ═══ GIVEAWAY ═══ -->
+  <section style="background:var(--white);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:52px 20px;">
+    <div style="max-width:560px;margin:0 auto;text-align:center;">
+      <div class="lp-section-label" style="color:var(--orange);">// Monthly Giveaway</div>
+      <div class="lp-section-title">Win a Free Signed Copy</div>
+      <p style="font-size:16px;color:var(--text-mid);line-height:1.7;margin-bottom:8px;">
+        Every month we draw one winner to receive a signed copy of Erased with a bookmark and character cards. Enter your email below for a chance to win.
+      </p>
+      <p style="font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:2px;color:var(--teal-dark);text-transform:uppercase;margin-bottom:24px;">No purchase necessary</p>
+
+      <iframe name="mc_giveaway_frame" style="display:none;"></iframe>
+      <form id="giveawayFormWrap" action="https://andersedwards.us9.list-manage.com/subscribe/post?u=281067a600de8fb2ac46904df&amp;id=eca556c2a0&amp;f_id=009419e1f0" method="POST" target="mc_giveaway_frame" onsubmit="return validateGiveaway()">
+        <input type="hidden" name="SOURCE" value="Erased Giveaway">
+        <div aria-hidden="true" style="position:absolute;left:-5000px;">
+          <input type="text" name="b_281067a600de8fb2ac46904df_eca556c2a0" tabindex="-1" value="">
+        </div>
+        <div style="display:flex;gap:0;max-width:460px;margin:0 auto;">
+          <input type="email" name="EMAIL" id="giveawayEmail" placeholder="Enter your email..." required style="flex:1;padding:14px 18px;font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:500;background:var(--light-bg);border:2px solid var(--border);border-right:none;border-radius:5px 0 0 5px;color:var(--text-dark);outline:none;">
+          <button type="submit" id="giveawaySubmit" style="padding:14px 24px;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:15px;letter-spacing:1px;text-transform:uppercase;background:linear-gradient(135deg,var(--orange),var(--orange-hover));color:#fff;border:none;border-radius:0 5px 5px 0;cursor:pointer;white-space:nowrap;">Enter to Win</button>
+        </div>
+        <div id="giveawayError" style="display:none;font-size:13px;color:var(--orange);margin-top:8px;"></div>
+      </form>
+      <div id="giveawaySuccess" style="display:none;font-size:15px;color:var(--teal-dark);font-weight:600;margin-top:16px;">
+        &#10003; You're entered! We'll notify the winner at the end of each month.
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ RESOURCES (separate section — shifts out of shopping mode) ═══ -->
+  <section class="lp-resources" id="erased-resources">
+    <div class="lp-resources-inner">
+
+      <!-- Big visual header to mark the shift -->
+      <div style="text-align:center;padding:20px 0 40px;">
+        <div class="lp-section-label" style="color:var(--teal-dark);margin-bottom:12px;">// For Parents &amp; Teachers</div>
+        <div style="font-family:'Bebas Neue',Impact,sans-serif;font-size:clamp(38px,5vw,52px);letter-spacing:4px;color:var(--text-dark);line-height:1;">Resources</div>
+        <div style="width:80px;height:3px;background:linear-gradient(90deg,var(--orange),var(--teal));margin:16px auto 0;border-radius:2px;"></div>
+      </div>
+
+      <div class="lp-stat-callout">
+        <div class="lp-stat-number">50%</div>
+        <div class="lp-stat-desc">
+          of teenagers say they feel addicted to their phones &mdash; and the average teen spends over seven hours a day on screens outside of schoolwork.
+        </div>
+      </div>
+
+      <p class="lp-book-solution">
+        The world of <em>Erased</em> imagines a future where technology addiction goes so far that we give up our free will. It's science fiction &mdash; but the questions it raises are ones families and classrooms are already grappling with today. Use these conversation starters to turn the story into a real discussion.
+      </p>
+
+      <!-- Conversation Starters -->
+      <div class="lp-convo-starters">
+        <div class="lp-convo-title">Conversation Starters</div>
+        <div class="lp-convo-subtitle">For Families &amp; Classrooms</div>
+        <ul class="lp-convo-list">
+          <li class="lp-convo-item"><strong>1.</strong> If you could erase one memory, would you? What might go wrong if you could?</li>
+          <li class="lp-convo-item"><strong>2.</strong> How much of your daily life depends on technology? What would you miss most if it disappeared?</li>
+          <li class="lp-convo-item"><strong>3.</strong> In Erased, people trade freedom for convenience. Can you think of ways we already do that?</li>
+          <li class="lp-convo-item"><strong>4.</strong> What's the difference between choosing to share your data and having it taken from you?</li>
+          <li class="lp-convo-item"><strong>5.</strong> Do you think you could go a full week without your phone? What would be the hardest part?</li>
+          <li class="lp-convo-item"><strong>6.</strong> When does technology help us connect with people, and when does it pull us apart?</li>
+          <li class="lp-convo-item"><strong>7.</strong> If a company could predict everything you'd do tomorrow, would that feel helpful or creepy?</li>
+          <li class="lp-convo-item"><strong>8.</strong> What does "free will" mean to you? How would you know if you were losing it?</li>
+        </ul>
+      </div>
+
+      <!-- Resource Guide Signup -->
+      <div class="lp-guide-signup">
+        <div class="lp-guide-label">// Free Resource Guide</div>
+        <div class="lp-guide-title">Full Discussion &amp; Resource Guide</div>
+        <div class="lp-guide-desc">
+          Sign up and we'll email you the complete resource guide &mdash; extended conversation prompts, classroom activities, discussion questions by chapter, and curated links on technology, privacy, and digital wellness.
+        </div>
+        <iframe name="mc_erased_guide_frame" style="display:none;"></iframe>
+        <form id="erasedGuideFormWrap" action="https://andersedwards.us9.list-manage.com/subscribe/post?u=281067a600de8fb2ac46904df&amp;id=eca556c2a0&amp;f_id=009419e1f0" method="POST" target="mc_erased_guide_frame" onsubmit="return validateErasedGuide()">
+          <input type="hidden" name="SOURCE" value="Erased Guide">
+          <!-- Mailchimp bot detection — do not remove -->
+          <div aria-hidden="true" style="position: absolute; left: -5000px;">
+            <input type="text" name="b_281067a600de8fb2ac46904df_eca556c2a0" tabindex="-1" value="">
+          </div>
+          <div class="lp-guide-form">
+            <input type="email" name="EMAIL" id="erasedGuideEmail" class="lp-guide-input" placeholder="Enter your email..." required>
+            <button type="submit" id="erasedGuideSubmit" class="lp-guide-btn">Send Me the Guide</button>
+          </div>
+          <div id="erasedGuideError" class="lp-guide-error"></div>
+          <div class="lp-guide-note">// No spam &middot; Unsubscribe anytime</div>
+        </form>
+        <div id="erasedGuideSuccess" class="lp-guide-success">
+          &#10003; You're in! Check your inbox for the resource guide.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FINAL CTA ═══ -->
+  <section class="lp-final-cta">
+    <div class="lp-section-label" style="color:var(--teal);">Get Your Copy</div>
+    <div class="lp-section-title">Ready to Enter the World of Erased?</div>
+    <p class="lp-final-cta-sub">Available in paperback, hardcover, eBook &amp; audio on Amazon.</p>
+    <div class="lp-cta-group">
+      <a href="https://www.amazon.com/dp/B0F95QST3F/" class="lp-btn-primary" target="_blank" rel="noopener" onclick="if(typeof fbq==='function')fbq('track','AddToCart',{content_name:'Erased',content_type:'product',content_ids:['erased']});">Buy on Amazon</a>
+    </div>
+    <a href="#" class="lp-btn-tertiary" onclick="openCh1(event)" style="margin-top:12px;">Read a Sample</a>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="lp-footer">
+    <p><a href="https://www.andersedwards.com">andersedwards.com</a></p>
+    <p style="margin-top:6px;">&copy; 2026 Anders Edwards. All rights reserved.</p>
+  </footer>
+
+  <!-- ═══ STICKY MOBILE CTA ═══ -->
+  <div class="lp-sticky" id="stickyBar">
+    <div class="lp-sticky-inner">
+      <a href="https://www.amazon.com/dp/B0F95QST3F/" class="lp-btn-primary" target="_blank" rel="noopener" onclick="if(typeof fbq==='function')fbq('track','AddToCart',{content_name:'Erased',content_type:'product',content_ids:['erased']});">Buy on Amazon</a>
+    </div>
+  </div>
+
+
+  <!-- ═══ CHAPTER 1 MODAL ═══ -->
+  <div class="lp-ch1-overlay" id="ch1Modal">
+    <div class="lp-ch1-modal">
+      <div class="lp-ch1-header">
+        <h3>Read Chapter 1</h3>
+        <p>The Forward and full Chapter 1 of Erased</p>
+      </div>
+
+      <!-- Reader -->
+      <div class="lp-ch1-reader" id="ch1Reader" style="display:block;">
+
+        <div class="lp-ch1-reader-label">Erased</div>
+        <div class="lp-ch1-reader-title">Forward</div>
+
+        <p>Dystopian stories are meant to challenge our worldview, to make us question the systems we have come to accept without hesitation. They force us to ask, &ldquo;How could the world ever be like that?&rdquo; But life is more of a slippery slope than we realize. Small shifts create a slow unraveling of freedoms until one day, we wake up in a world we no longer recognize.</p>
+
+        <p>This story takes place in the year 2123, in what is simply called the city. The specifics of government, geography, and nations are irrelevant&mdash;what matters is the society that has emerged. A place where progress is measured in optimization, and safety is valued above all else. A world where individual choice has been carefully molded into compliance, where certainty is preferred to freedom.</p>
+
+        <p>These values have reshaped life as we know it. Crime is a relic of the past, but so is privacy. Every movement, every transaction, every decision is tracked and analyzed, all under the guise of a better future.</p>
+
+        <p>But who defines &ldquo;better&rdquo;?</p>
+
+        <p>Technology is neither good nor evil; it is the hands that wield it that shape its impact. The people of the city were not forced into this reality overnight&mdash;it was a series of choices, small and seemingly rational, that led them here. And now, the question remains: when you live in a world where choice is an illusion, what does it mean to resist?</p>
+
+        <p>As you read this story, I encourage you to reflect. Not just on the world of 2123, but on the world we live in now. Progress is inevitable, but it is not always synonymous with freedom. We must always ask: at what cost?</p>
+
+        <div class="lp-ch1-divider"></div>
+
+        <div class="lp-ch1-reader-label">Chapter 1</div>
+        <div class="lp-ch1-reader-title" style="margin-bottom:20px;">Seph</div>
+
+        <p>Seph leaned against his desk, his eyes drifting to the large window next to him where the city&rsquo;s skyline loomed. He was sitting in one of his last classes at The Institute before graduating in a few weeks. The city outside seemed worlds away from the lecture on data structures happening in front of him.</p>
+
+        <p>&ldquo;Seph! You&rsquo;ve gotta check this out.&rdquo; Callum&rsquo;s voice cut through the haze.</p>
+
+        <p>Seph turned to see his friend grinning, holding out his halophone. The clear, glowing screen displayed a graph of biometric data, lines spiking and dipping like a living heartbeat.</p>
+
+        <p>Callum&rsquo;s excitement was palpable. &ldquo;Look at this&mdash;my heart rate&rsquo;s been climbing for the past three minutes. I started thinking about our final exam, and the chip sent me a stress warning. Isn&rsquo;t that insane?&rdquo;</p>
+
+        <p>Seph leaned closer, studying the screen. Callum had been one of the latest in their class to get the nano chip implanted. Now, he was still exploring its capabilities, marveling at every new feature. The chip tracked everything: heart rate, hormone levels, sleep patterns, and disease detection. Seph knew that NexTech&mdash;the company that made both the nano chip and the software that interpreted its data&mdash;was working on even more ways for the nano chip to improve everyday life and he couldn&rsquo;t wait to see what was coming next.</p>
+
+        <p>&ldquo;That&rsquo;s incredible,&rdquo; Seph admitted, his voice tinged with both awe and envy.</p>
+
+        <p>The chip&rsquo;s functionality was undeniable, but it wasn&rsquo;t without its controversies. For years, his Aunt June had railed against it, leaving Seph caught in the middle, desperately wanting to fit in but knowing he wasn&rsquo;t able to. His jealousy rose as he watched Callum scroll through the intricate functions on his halophone, now enabled by the power of the nano chip.</p>
+
+        <p>&ldquo;You&rsquo;re next,&rdquo; Callum teased, nudging Seph with his elbow. &ldquo;You can&rsquo;t dodge it forever. Not in our field.&rdquo;</p>
+
+        <p>Seph smiled faintly, but the knot in his stomach grew. Callum wasn&rsquo;t wrong. Seph&rsquo;s future in computer science practically demanded he get the chip. How could he show up to a job interview without it? Companies like NexTech didn&rsquo;t just encourage the chip, they required it.</p>
+
+        <p>&ldquo;I don&rsquo;t know,&rdquo; Seph said, shrugging. &ldquo;My aunt would lose it if I came home with one of those things.&rdquo;</p>
+
+        <p>Callum laughed, scrolling through another set of biometrics. &ldquo;Bet you&rsquo;ll have one within two months of graduation. You can&rsquo;t even apply to NexTech without it. My cousin said they scan your ID for chip compatibility just to let you into the building.&rdquo;</p>
+
+        <p>Seph&rsquo;s smile faded. He could practically hear June&rsquo;s voice arguing with him about the nano chip. But for Seph, who&rsquo;d grown up dreaming of building the next big thing, it felt like a key&mdash;one he needed to unlock the future he wanted.</p>
+
+        <p>The classroom&rsquo;s bright lights blinked faintly as the lecture wore on. Mrs. Peterson&rsquo;s voice droned from the front of the room, but Seph&rsquo;s mind wandered. He loved technology, loved the endless possibilities it presented. The nano chip was undeniably the best invention of their time&mdash;seeing Callum&rsquo;s real-time biometric data only reinforced that. But the idea of defying June, of ignoring everything she&rsquo;d taught him, felt like a betrayal.</p>
+
+        <p>Callum tapped his halophone, breaking Seph&rsquo;s focus. &ldquo;You&rsquo;re gonna have to convince her, man. She&rsquo;s stuck in the Stone Age. This is the future. We&rsquo;re already living in it.&rdquo;</p>
+
+        <p>Seph didn&rsquo;t respond. He knew Callum was right, but the weight of the decision felt enormous. At nearly seventeen, Seph was on the cusp of graduating with a degree in computer science. In his aunt&rsquo;s day, kids had until college or even after to decide what they wanted to do with their lives, but those days were long gone. School had been compressed into eight years, with students choosing career tracks by the time they reached what was once high school. Most career programs took two to four years, meaning sixteen to eighteen-year-olds now entered the workforce.</p>
+
+        <p>It was efficient, practical, and effective&hellip; but it also left little room for error. Seph&rsquo;s career&mdash;his future&mdash;depended on his ability to navigate this transition seamlessly. And the nano chip? That was the next hurdle.</p>
+
+        <p>&ldquo;Class is over,&rdquo; Mrs. Peterson announced, snapping Seph back to the present. Her tone was as flat as her expression. &ldquo;Don&rsquo;t forget that your final project is due one week from tomorrow. If you don&rsquo;t already have a rough draft, you&rsquo;re in trouble.&rdquo;</p>
+
+        <p>Chairs scraped against the floor as students gathered their things.</p>
+
+        <p>Callum slung his bag over his shoulder and grinned at Seph. &ldquo;Think about it,&rdquo; he said, gesturing to the data still on his halophone. &ldquo;You&rsquo;ll thank me later.&rdquo;</p>
+
+        <p>Seph watched him go, the screen of his own halophone reflecting his disappointment. The world outside the classroom was moving faster than ever, and he felt like he was barely keeping up. The future was here and it wasn&rsquo;t waiting for anyone&mdash;least of all him.</p>
+
+        <p>Seph quickly got up and dashed to get to the transpo so he could make it home before it got too crowded with the after-work congestion. The transpo was not just his only way to travel; it was the backbone of the city&rsquo;s transportation system, its speed and efficiency reducing the need for individual vehicles on the road. Now, the streets were dominated by sleek transpos, with only a handful of personal vehicles driven by those wealthy enough to afford them. With its aerodynamic design, smooth metallic curves, and whisper-quiet engine, the transpo glided effortlessly through the bustling city.</p>
+
+        <p>Inside, Seph was greeted by plush, ergonomic seats and large holographic panels that displayed routes, news, and entertainment. Soft, ambient lighting bathed the cabin, creating a serene and luxurious atmosphere that made every ride feel effortless.</p>
+
+        <p>Seph sat down in the first available seat and immediately felt the vibration pick up under his feet. He sensed the gentle rock as they lifted off the ground and zipped over traffic to the next stop. He stared out the window and watched as the transpos glided down the street in perfect synchronization, like skaters tracing effortless patterns on a frozen lake, each movement precise and unbroken. He watched as passengers moved towards the wall of the transpo and watched as the side panels changed to display a personalized experience for the nano chip it sensed. Seph looked around and noticed everyone else watching a video, catching up on messages, or reading news articles. Next to Seph it was blank, yet again, another symbol that reminded him he was missing out. It was moments like these that he felt like a foreigner in his own world.</p>
+
+        <p>Before he could dwell too long on his misfortune, he was already at his stop which was two blocks down from his apartment. He lived in an older part of the city, built in a past that had almost been completely replaced by new modular construction. His building looked dated and old, but he also felt at peace every time he saw it. When he retreated inside the walls of his home, there was no more comparing with others, there were no more obvious signs that he was different. He could breathe a sigh of relief and just be.</p>
+
+        <p>The sun shone brightly outside as he made his way from the bus stop to his apartment. Kids were playing soccer near the entrance of the building, and an unfamiliar neighbor was shooing away an aggressive salesman. This was about as bad as it got; whether it was day or night, it was easy to feel safe walking home.</p>
+
+        <p>Just as he stepped under the archway that covered the entrance of his building he felt a gust of wind over the top of his head as a medic drone whizzed by. Someone&rsquo;s nano chip must have triggered the emergency response drone system that now arrived within thirty seconds of detecting a medical emergency or criminal activity.</p>
+
+        <p>Seph headed up the stairs and flung open the door to his apartment, heading straight for the fridge. After he poured a glass of milk he turned around and saw his Aunt June sitting at the dining table, looking stunned.</p>
+
+        <p>&ldquo;Are you okay?&rdquo; Seph said, observing his aunt&rsquo;s stoic face. Her once-chestnut hair was littered with silver, giving a softness to her complexion.</p>
+
+        <p>&ldquo;It&rsquo;s happening&mdash;what I have always feared,&rdquo; she said, her eyes fixed on the wall.</p>
+
+        <p>&ldquo;June, what are you talking about?&rdquo;</p>
+
+        <p>&ldquo;President Walker gave a public address today&hellip; Didn&rsquo;t you see it?&rdquo; June broke eye contact with the wall and finally looked at Seph. Seph stared at her blankly. She pulled open a video on her halophone. The phone emitted a bright light and projected the recorded image onto the wall in front of them.</p>
+
+        <p>&ldquo;Today, I am proud to announce that eighty-six percent of the adult population has embraced the future by receiving the nano chip,&rdquo; the President began, his tone imbued with a sense of accomplishment. &ldquo;This technology has revolutionized our way of life, ensuring unparalleled safety and advancing our healthcare to unprecedented heights. Crime of all types is down to a level that is statistically unmeasurable.&rdquo;</p>
+
+        <p>He paused. &ldquo;I understand that there are concerns among those who have yet to receive the chip. Let me be clear: the government will not mandate the nano chip. It remains elective.&rdquo; President Walker&rsquo;s gaze seemed to reach through the screen, addressing Seph personally. &ldquo;However, choosing not to receive the chip means opting out of the safety and benefits it provides. Our banking and healthcare systems will no longer accept any other type of identification. If you choose this path, you must be prepared to live without those amenities.</p>
+
+        <p>&ldquo;We respect your free will and choice. The government has no intention of pursuing those who choose to live without the NexTech nano chip. Remember, it&rsquo;s a privilege to partake in the advancements we offer. The choice, as always, is yours. There is a two-week grace period for anyone who has yet to receive the nano chip but wants to remain connected to banking and healthcare. Please book your appointment online and that appointment confirmation will allow you to retain access until you have the chip implanted.&rdquo;</p>
+
+        <p>Seph pondered the implications of his words. &ldquo;Why are they cutting off access to healthcare and banking if you don&rsquo;t have the nano chip?&rdquo; he asked.</p>
+
+        <p>&ldquo;This is what I have been saying for the past ten years&hellip; There is more to that nano chip than people realise. Yes, it has done some good things, but I don&rsquo;t trust it. There is something more going on, and I&rsquo;m not going to subject myself to it,&rdquo; June said defiantly.</p>
+
+        <p>&ldquo;But June, we can&rsquo;t buy groceries if we don&rsquo;t have access to our bank, no one accepts cash anymore. It will be absolutely impossible to live without,&rdquo; Seph replied, trying to reason with his aunt. He just wanted her to see the nano chip for the positives instead of always worrying about the &lsquo;what if&rsquo;s.</p>
+
+        <p>He&rsquo;d heard countless lectures over the years about why he needed to resist it, about why they still lived in an old building that hadn&rsquo;t been adapted to the latest smart-home automations. His sympathy for her fears had run out years ago, but June was the only family Seph had. His parents had died when he was younger and June, his mom&rsquo;s sister, became his only caretaker. She was all he had. So as much as his frustration grew with her opinions, he&rsquo;d always chosen to continue following her rules.</p>
+
+        <p>&ldquo;Seph, I have decided to move out of the city.&rdquo; June replied, her voice carrying a weight that instantly dispelled any doubt. &ldquo;I&rsquo;m joining Duke off-grid. I was really hoping it would never come to this, but I can&rsquo;t stay. I will never get the nano chip and be subject to government surveillance.&rdquo;</p>
+
+        <p>Duke was June&rsquo;s cousin and even more skeptical about the societal changes than June. He&rsquo;d moved far out into the mountains several years earlier and a few other family friends had moved out to be near him. June and Seph had visited him but chose not to relocate, until now. June had fallen in love with the simple way of life that resisted technology, but Seph had made it very clear he did not like it. It was like stepping back in time, devoid of all the things he&rsquo;d begun to love. His heart raced. &ldquo;Leave? But I thought&hellip;&rdquo;</p>
+
+        <p>June interrupted him gently, &ldquo;I don&rsquo;t have much time. They&rsquo;re tightening their grip and I need to be ahead of it.&rdquo;</p>
+
+        <p>&ldquo;You can&rsquo;t just go!&rdquo; Seph&rsquo;s shock was turning into frustration. He wished she could just be normal like everyone else.</p>
+
+        <p>&ldquo;I&rsquo;ve already set up a decoy appointment for the chip to be installed next week to buy me a few days,&rdquo; June responded calmly. &ldquo;But at this point, there are a lot of concerning signs that if I wait much longer, I won&rsquo;t be able to get out of the city.&rdquo;</p>
+
+        <p>&ldquo;Why can&rsquo;t we just wait and see how this plays out?&rdquo; Seph pleaded.</p>
+
+        <p>&ldquo;Seph, I know this is all happening fast, and I should have prepared you ahead of time. But I am giving you a choice to come with me or stay here. If you stay here, you can finish up school and keep the apartment. I can prepay rent so you have time to get a job.&rdquo;</p>
+
+        <p>&ldquo;Wait, so I would live here alone?&rdquo; Seph was shocked again. He&rsquo;d never thought of living alone before.</p>
+
+        <p>&ldquo;Yes, but if you do stay, I am not sure how our communication will work. It will be very hard to make contact at least for the first while, but as soon as things settle, I will find a way.&rdquo;</p>
+
+        <p>The gravity of June&rsquo;s words sank in. This was it&mdash;she was leaving everything behind. She was leaving him behind. She knew he wouldn&rsquo;t agree to go and live with Duke, and perhaps that was why she had never mentioned this plan before. It was clear to Seph she&rsquo;d been working on this plan for some time.</p>
+
+        <p>June stood up and embraced her nephew. Seph let out a big breath and sunk into her arms before watching as she grabbed a suitcase from the closet and started placing things in it.</p>
+
+        <p>As Seph glanced around the room, he noticed there were already other boxes packed. He walked into his room and sat down on the end of his bed, a memory flashing through his mind. It was his tenth birthday, celebrated in this very room, where he was surrounded by laughter and love. It felt like a lifetime ago.</p>
+
+        <p>&ldquo;Seph,&rdquo; June called from the living room, her voice breaking his focus. &ldquo;I need to know if you are coming. If you are, you really need to begin putting your things together.&rdquo;</p>
+
+        <p>He nodded, swallowing the lump in his throat. This was more than just leaving; it was abandoning a life they could no longer have. He sat still on his bed until he heard a knock and voices at the front door.</p>
+
+        <p>A few minutes later, Duke entered Seph&rsquo;s room. He was a tall, rugged man with a gentle demeanor. &ldquo;Hey, kid,&rdquo; he said with a warm, albeit sad, smile. &ldquo;Feels like ages since we last saw you.&rdquo;</p>
+
+        <p>&ldquo;Yeah,&rdquo; Seph replied, forcing a smile. &ldquo;Been busy with the program, you know.&rdquo;</p>
+
+        <p>Riley, Duke&rsquo;s son, walked up behind Duke and gave him a big embrace. Riley was a year younger but somehow looked much older than Seph now. They hadn&rsquo;t seen each other for two years.</p>
+
+        <p>Duke clapped Seph on the shoulder. &ldquo;June doesn&rsquo;t think you want to come with us. But I want you to know, if you change your mind later, we will find a way to come back for you.&rdquo;</p>
+
+        <p>Seph looked around his room. &ldquo;I just&hellip; my whole life is here&hellip; I want to finish the program. I know you guys are nervous about what may come next with the nano chip, but it&rsquo;s made a lot of things so much better. I want to finish school and see what is next for me here.&rdquo; He looked down, worried they were going to argue with his resistance.</p>
+
+        <p>Duke&rsquo;s expression softened. &ldquo;You&rsquo;ll find your path, Seph. You&rsquo;re one of the smartest guys I know. I don&rsquo;t doubt there are great things ahead for you, and I hope you are right. I hope our fears never come true.&rdquo;</p>
+
+        <p>In the living room, June was meticulously checking each bag. She looked up as Seph and Duke entered, her eyes scanning the room, deciding what else needed to be packed.</p>
+
+        <p>Seph picked up a small photo frame&mdash;the last picture he had of his parents.</p>
+
+        <p>June noticed and gave a small nod of approval. &ldquo;Keep that,&rdquo; she said softly. &ldquo;You&rsquo;re not coming with us, are you?&rdquo;</p>
+
+        <p>Seph shook his head. It was hard to look her in the eyes, but he also knew he needed to stand by this decision as a man. He couldn&rsquo;t hide behind her anymore. Whether he was right or wrong about everything, this was a defining moment for him. He&rsquo;d read books when he was younger about teenagers who went off to college, leaving their parents&rsquo; homes to live in apartments or dorm rooms. He longed for the kind of freedom that came with that coming-of-age transition, but he found himself facing a similar experience with absolutely no preparation. As shocked as he was, he did his best to put on a brave face, one that displayed the confidence he wished he felt, giving his aunt comfort that he was going to be okay on his own.</p>
+
+        <p>&ldquo;I am going to prepay the next nine months of rent. I know you will land a job quickly and if you budget carefully, you can afford this place on your own. Don&rsquo;t move into one of those new buildings, it would be way too invasive. This is one of the few buildings where you still have total privacy inside. No one is tracking you in here and this apartment will be the safest way for us to communicate when we can. Especially if you need help.&rdquo;</p>
+
+        <p>Duke pulled something out of his pocket and handed it to Seph. It looked like an old calculator that he&rsquo;d seen in a museum once. His hand wrapped around the black plastic and he felt its warmth, from being safely held in Duke&rsquo;s pocket. He let his index finger softly run over the buttons and looked up at Duke with a question in his eyes.</p>
+
+        <p>&ldquo;It&rsquo;s an old relic that we have retrofitted for communication purposes,&rdquo; Duke explained. &ldquo;You won&rsquo;t be able to contact us with it, but if we need to get a message to you, this is how we&rsquo;ll do it. If anyone else stumbles upon it, they will assume it&rsquo;s an old calculator passed down generationally. Keep it in your apartment. IF we need to use it, we will.&rdquo;</p>
+
+        <p>&ldquo;So when do you leave?&rdquo; Seph asked.</p>
+
+        <p>&ldquo;Now,&rdquo; June said.</p>
+
+        <p>Seph blinked, disoriented. The reality of his situation crashing down on him. He was hoping they&rsquo;d have a few more days, or at least a few more hours. He stood and watched June, Duke, and Riley carry out the rest of June&rsquo;s things to the truck outside. They moved through the apartment like shadows, their movements swift but careful&mdash;a choreographed dance of escape.</p>
+
+        <p>After they&rsquo;d gone, Seph stood in the eerie quiet of the apartment, frozen in the moment of their abrupt departure. Dishes lay on the rack, a half-read book on the sofa. A life interrupted.</p>
+
+        <!-- End of Chapter 1 CTA -->
+        <div class="lp-ch1-reader-cta">
+          <p>Want to keep reading?</p>
+          <a href="https://www.amazon.com/dp/B0F95QST3F/" class="lp-btn-primary" target="_blank" rel="noopener" onclick="if(typeof fbq==='function')fbq('track','AddToCart',{content_name:'Erased',content_type:'product',content_ids:['erased']});" style="font-size:14px;padding:12px 28px;">Buy on Amazon</a>
+        </div>
+      </div>
+
+      <!-- Close bar (shown in reader mode) -->
+      <div class="lp-ch1-close-bar" id="ch1CloseBar">
+        <button class="lp-modal-close" onclick="closeCh1()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SCRIPTS ═══ -->
+  <script>
+    // Sticky bar: show after hero scrolls out of view
+    (function() {
+      var hero = document.querySelector('.lp-hero');
+      var sticky = document.getElementById('stickyBar');
+      if (!hero || !sticky) return;
+      var observer = new IntersectionObserver(function(entries) {
+        sticky.classList.toggle('visible', !entries[0].isIntersecting);
+      }, { threshold: 0 });
+      observer.observe(hero);
+    })();
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') { closeCh1(); }
+    });
+
+    // Chapter 1 modal
+    function openCh1(e) {
+      e.preventDefault();
+      document.getElementById('ch1Modal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeCh1() {
+      document.getElementById('ch1Modal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    document.getElementById('ch1Modal').addEventListener('click', function(e) {
+      if (e.target === this) closeCh1();
+    });
+
+    // Resource guide signup
+    function validateErasedGuide() {
+      var email = document.getElementById('erasedGuideEmail').value.trim();
+      var errorEl = document.getElementById('erasedGuideError');
+
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        errorEl.textContent = 'Please enter a valid email address.';
+        errorEl.style.display = 'block';
+        return false;
+      }
+
+      errorEl.style.display = 'none';
+      document.getElementById('erasedGuideSubmit').disabled = true;
+      document.getElementById('erasedGuideSubmit').textContent = 'Sending...';
+
+      setTimeout(function() { showErasedGuideSuccess(); }, 1500);
+      return true;
+    }
+
+    function showErasedGuideSuccess() {
+      if (window._erasedGuideSubmitted) return;
+      window._erasedGuideSubmitted = true;
+      document.getElementById('erasedGuideFormWrap').style.display = 'none';
+      document.getElementById('erasedGuideSuccess').style.display = 'block';
+      if (typeof fbq === 'function') fbq('track', 'Lead', { content_name: 'Erased Resource Guide', value: 1.00, currency: 'USD' });
+    }
+
+    // Giveaway signup
+    function validateGiveaway() {
+      var email = document.getElementById('giveawayEmail').value.trim();
+      var errorEl = document.getElementById('giveawayError');
+
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        errorEl.textContent = 'Please enter a valid email address.';
+        errorEl.style.display = 'block';
+        return false;
+      }
+
+      errorEl.style.display = 'none';
+      document.getElementById('giveawaySubmit').disabled = true;
+      document.getElementById('giveawaySubmit').textContent = 'Entering...';
+
+      setTimeout(function() {
+        if (window._giveawaySubmitted) return;
+        window._giveawaySubmitted = true;
+        document.getElementById('giveawayFormWrap').style.display = 'none';
+        document.getElementById('giveawaySuccess').style.display = 'block';
+        if (typeof fbq === 'function') fbq('track', 'Lead', { content_name: 'Erased Giveaway' });
+      }, 1500);
+      return true;
+    }
+
+    // Override SOURCE from URL param (e.g. ?src=book from QR code)
+    (function() {
+      var params = new URLSearchParams(window.location.search);
+      var src = params.get('src');
+      if (src) {
+        document.querySelectorAll('input[name="SOURCE"]').forEach(function(el) {
+          el.value = src;
+        });
+      }
+    })();
+
+    // Mobile nav toggle
+    document.querySelector('.ae-nav-toggle')?.addEventListener('click', () => {
+      document.querySelector('.ae-nav-links')?.classList.toggle('open');
+    });
+  </script>
+
+</body>
+</html>

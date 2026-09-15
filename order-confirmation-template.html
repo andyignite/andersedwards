@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Your Order is on the Way!</title>
+  <!--[if mso]>
+  <noscript>
+    <xml>
+      <o:OfficeDocumentSettings>
+        <o:PixelsPerInch>96</o:PixelsPerInch>
+      </o:OfficeDocumentSettings>
+    </xml>
+  </noscript>
+  <![endif]-->
+  <style>
+    body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+    table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+    img { -ms-interpolation-mode: bicubic; border: 0; height: auto; line-height: 100%; outline: none; text-decoration: none; }
+    body { margin: 0; padding: 0; width: 100% !important; height: 100% !important; }
+    @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600&family=Share+Tech+Mono&display=swap');
+
+    @media only screen and (max-width: 600px) {
+      .email-container { width: 100% !important; }
+      .mobile-padding { padding-left: 20px !important; padding-right: 20px !important; }
+      .stack { display: block !important; width: 100% !important; }
+    }
+  </style>
+</head>
+<body style="margin: 0; padding: 0; background-color: #f5f1ec; font-family: 'Rajdhani', Arial, Helvetica, sans-serif;">
+
+  <!-- Preheader -->
+  <div style="display: none; max-height: 0; overflow: hidden; font-size: 1px; line-height: 1px; color: #f5f1ec;">
+    Your order has shipped! Tracking details inside.
+  </div>
+
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: #f5f1ec;">
+    <tr>
+      <td align="center" style="padding: 20px 10px;">
+
+        <table role="presentation" class="email-container" width="600" cellpadding="0" cellspacing="0" border="0" style="max-width: 600px; width: 100%;">
+
+          <!-- HEADER (DARK) -->
+          <tr>
+            <td style="background: linear-gradient(135deg, #0f1820 0%, #152530 40%, #1a2a25 100%); padding: 36px 40px 28px; text-align: center; border-radius: 6px 6px 0 0;">
+              <p style="font-family: 'Share Tech Mono', 'Courier New', monospace; font-size: 10px; letter-spacing: 3px; color: #4ecdc4; text-transform: uppercase; margin: 0 0 10px;">// Anders Edwards</p>
+              <h1 style="font-family: 'Bebas Neue', Impact, sans-serif; font-size: 36px; letter-spacing: 3px; color: #ffffff; margin: 0; line-height: 1.1;">Your Order is on the Way!</h1>
+              <div style="width: 80px; height: 2px; background: linear-gradient(90deg, transparent, #e05a2b, transparent); margin: 16px auto 0;"></div>
+            </td>
+          </tr>
+
+          <!-- GREETING -->
+          <tr>
+            <td class="mobile-padding" style="background-color: #f5f1ec; padding: 32px 40px 8px;">
+              <p style="font-family: 'Rajdhani', Arial, sans-serif; font-size: 18px; font-weight: 500; color: #2c2c3e; line-height: 1.6; margin: 0 0 16px;">
+                Hi {{CUSTOMER_NAME}},
+              </p>
+              <p style="font-family: 'Rajdhani', Arial, sans-serif; font-size: 17px; font-weight: 400; color: #4a5568; line-height: 1.7; margin: 0;">
+                Thank you for your order! Your books are signed, packed, and on the way. I hope you enjoy reading them as much as I enjoyed writing them.
+              </p>
+            </td>
+          </tr>
+
+          <!-- TRACKING BLOCK — THE STAR OF THE EMAIL -->
+          <tr>
+            <td class="mobile-padding" style="background-color: #f5f1ec; padding: 28px 40px 8px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background: #ffffff; border: 2px solid #e05a2b; border-radius: 6px;">
+                <tr>
+                  <td style="padding: 24px 28px; text-align: center;">
+                    <p style="font-family: 'Share Tech Mono', 'Courier New', monospace; font-size: 10px; letter-spacing: 3px; color: #2e7d7b; text-transform: uppercase; margin: 0 0 8px;">// Tracking Number</p>
+                    <p style="font-family: 'Bebas Neue', Impact, sans-serif; font-size: 24px; letter-spacing: 2px; color: #2c2c3e; margin: 0 0 16px; word-break: break-all;">
+                      {{TRACKING_NUMBER}}
+                    </p>
+                    <a href="{{TRACKING_URL}}" target="_blank" style="display: inline-block; padding: 12px 28px; background: #e05a2b; color: #ffffff; font-family: 'Bebas Neue', Impact, sans-serif; font-size: 16px; letter-spacing: 2px; text-decoration: none; border-radius: 4px; text-transform: uppercase;">Track Your Package</a>
+                    <p style="font-family: 'Rajdhani', Arial, sans-serif; font-size: 13px; color: #4a5568; margin: 14px 0 0;">
+                      Carrier: <strong style="color: #2c2c3e;">{{CARRIER}}</strong> &middot; Est. delivery: <strong style="color: #2c2c3e;">{{DELIVERY_DATE}}</strong>
+                    </p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- ORDER DETAILS -->
+          <tr>
+            <td class="mobile-padding" style="background-color: #f5f1ec; padding: 28px 40px 8px;">
+              <p style="font-family: 'Share Tech Mono', 'Courier New', monospace; font-size: 10px; letter-spacing: 3px; color: #2e7d7b; text-transform: uppercase; margin: 0 0 12px;">// Order Summary</p>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background: #ffffff; border: 1px solid #d4cfc8; border-radius: 6px;">
+                <tr>
+                  <td style="padding: 18px 24px; border-bottom: 1px solid #ede8e1;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                      <tr>
+                        <td style="font-family: 'Rajdhani', Arial, sans-serif; font-size: 13px; color: #4a5568;">Order Number</td>
+                        <td style="font-family: 'Share Tech Mono', 'Courier New', monospace; font-size: 13px; color: #2c2c3e; text-align: right;">{{ORDER_NUMBER}}</td>
+                      </tr>
+                      <tr>
+                        <td style="font-family: 'Rajdhani', Arial, sans-serif; font-size: 13px; color: #4a5568; padding-top: 6px;">Order Date</td>
+                        <td style="font-family: 'Rajdhani', Arial, sans-serif; font-size: 13px; color: #2c2c3e; text-align: right; padding-top: 6px;">{{ORDER_DATE}}</td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+
+                <!-- Line Item (duplicate this block for each item) -->
+                <tr>
+                  <td style="padding: 18px 24px; border-bottom: 1px solid #ede8e1;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                      <tr>
+                        <td style="font-family: 'Bebas Neue', Impact, sans-serif; font-size: 18px; letter-spacing: 1px; color: #2c2c3e;">{{ITEM_NAME}}</td>
+                        <td style="font-family: 'Rajdhani', Arial, sans-serif; font-size: 16px; font-weight: 600; color: #2c2c3e; text-align: right;">{{ITEM_PRICE}}</td>
+                      </tr>
+                      <tr>
+                        <td style="font-family: 'Rajdhani', Arial, sans-serif; font-size: 13px; color: #4a5568; padding-top: 4px;">Qty: {{ITEM_QTY}}</td>
+                        <td></td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+                <!-- /Line Item -->
+
+                <!-- Totals -->
+                <tr>
+                  <td style="padding: 18px 24px;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                      <tr>
+                        <td style="font-family: 'Rajdhani', Arial, sans-serif; font-size: 14px; color: #4a5568;">Subtotal</td>
+                        <td style="font-family: 'Rajdhani', Arial, sans-serif; font-size: 14px; color: #2c2c3e; text-align: right;">{{SUBTOTAL}}</td>
+                      </tr>
+                      <tr>
+                        <td style="font-family: 'Rajdhani', Arial, sans-serif; font-size: 14px; color: #4a5568; padding-top: 4px;">Shipping</td>
+                        <td style="font-family: 'Rajdhani', Arial, sans-serif; font-size: 14px; color: #2c2c3e; text-align: right; padding-top: 4px;">{{SHIPPING}}</td>
+                      </tr>
+                      <tr>
+                        <td style="font-family: 'Bebas Neue', Impact, sans-serif; font-size: 18px; letter-spacing: 1px; color: #2c2c3e; padding-top: 10px; border-top: 1px solid #ede8e1;">Total</td>
+                        <td style="font-family: 'Bebas Neue', Impact, sans-serif; font-size: 20px; letter-spacing: 1px; color: #e05a2b; text-align: right; padding-top: 10px; border-top: 1px solid #ede8e1;">{{TOTAL}}</td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- SHIPPING ADDRESS -->
+          <tr>
+            <td class="mobile-padding" style="background-color: #f5f1ec; padding: 24px 40px 8px;">
+              <p style="font-family: 'Share Tech Mono', 'Courier New', monospace; font-size: 10px; letter-spacing: 3px; color: #2e7d7b; text-transform: uppercase; margin: 0 0 10px;">// Shipping To</p>
+              <p style="font-family: 'Rajdhani', Arial, sans-serif; font-size: 15px; color: #2c2c3e; line-height: 1.6; margin: 0;">
+                {{CUSTOMER_NAME}}<br>
+                {{ADDRESS_LINE_1}}<br>
+                {{ADDRESS_LINE_2}}<br>
+                {{CITY}}, {{STATE}} {{ZIP}}<br>
+                {{COUNTRY}}
+              </p>
+            </td>
+          </tr>
+
+          <!-- PERSONAL TOUCH -->
+          <tr>
+            <td class="mobile-padding" style="background-color: #f5f1ec; padding: 28px 40px 8px;">
+              <div style="width: 100%; height: 1px; background: linear-gradient(90deg, transparent, #d4cfc8, transparent); margin-bottom: 20px;"></div>
+              <p style="font-family: 'Rajdhani', Arial, sans-serif; font-size: 16px; font-weight: 400; color: #4a5568; line-height: 1.7; margin: 0 0 12px;">
+                If you have any questions about your order, just reply to this email and I'll get back to you personally.
+              </p>
+              <p style="font-family: 'Rajdhani', Arial, sans-serif; font-size: 16px; font-weight: 500; color: #2c2c3e; line-height: 1.7; margin: 0;">
+                Happy reading,<br>
+                &mdash; Anders
+              </p>
+            </td>
+          </tr>
+
+          <!-- FOOTER (DARK) -->
+          <tr>
+            <td style="background: linear-gradient(180deg, #152530 0%, #0f1820 100%); padding: 24px 40px; text-align: center; border-radius: 0 0 6px 6px;">
+              <p style="font-family: 'Rajdhani', Arial, sans-serif; font-size: 13px; color: #a0b0b8; margin: 0 0 6px;">
+                <a href="https://www.andersedwards.com" target="_blank" style="color: #4ecdc4; text-decoration: none;">andersedwards.com</a>
+              </p>
+              <p style="font-family: 'Share Tech Mono', 'Courier New', monospace; font-size: 10px; color: #556570; letter-spacing: 1px; margin: 0;">
+                &copy; 2026 Anders Edwards. All rights reserved.
+              </p>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+
+</body>
+</html>

@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kingdom Forge — Discussion Guide | Anders Edwards</title>
+  <meta name="description" content="Thanks for reading Kingdom Forge. Unlock the free discussion guide, conversation starters, lesson plan, and online safety resources.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #f5f1ec;
+      --bg-card: #ffffff;
+      --dark-bg: #1a1a2e;
+      --dark-mid: #16213e;
+      --orange: #e8762b;
+      --orange-dark: #d4651f;
+      --teal: #2e7d7b;
+      --text-primary: #2c2c3e;
+      --text-secondary: #4a5568;
+      --text-muted: #718096;
+      --border: #d4cfc8;
+      --border-light: #f0ebe4;
+      --highlight-bg: #fdf8f3;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Rajdhani', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ═══ HERO ═══ */
+    .hero {
+      background: linear-gradient(135deg, var(--dark-bg) 0%, var(--dark-mid) 50%, var(--dark-bg) 100%);
+      padding: 40px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(232,118,43,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(232,118,43,0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+      animation: gridScroll 20s linear infinite;
+    }
+    @keyframes gridScroll {
+      0% { background-position: 0 0; }
+      100% { background-position: 40px 40px; }
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 500px; margin: 0 auto;
+    }
+    .hero-cover {
+      width: 120px; height: auto;
+      border-radius: 4px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+      margin: 0 auto 20px;
+      display: block;
+    }
+    .hero-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px; letter-spacing: 4px;
+      color: var(--orange); text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 32px; letter-spacing: 3px;
+      color: #ffffff; line-height: 1;
+      margin-bottom: 12px;
+    }
+    .hero-desc {
+      font-size: 15px; font-weight: 400;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.7;
+      max-width: 420px; margin: 0 auto;
+    }
+
+    /* ═══ GUIDE CONTENT ═══ */
+    .guide-wrapper {
+      position: relative;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 20px 60px;
+    }
+
+    .guide-content {
+      transition: filter 0.8s ease, opacity 0.5s ease;
+    }
+    .guide-content.locked {
+      filter: blur(6px);
+      user-select: none;
+      pointer-events: none;
+    }
+
+    /* ═══ GATE CARD (inline, above blurred content) ═══ */
+    .gate-wrapper {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 32px 20px 0;
+      transition: opacity 0.5s ease, max-height 0.5s ease;
+      overflow: hidden;
+    }
+    .gate-wrapper.hidden {
+      opacity: 0;
+      max-height: 0;
+      padding: 0 20px;
+      pointer-events: none;
+    }
+    .gate-card {
+      background: var(--bg-card);
+      border-radius: 12px;
+      padding: 36px 32px;
+      max-width: 480px;
+      width: 100%;
+      margin: 0 auto;
+      text-align: center;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.1), 0 2px 8px rgba(0,0,0,0.06);
+      position: relative;
+      overflow: hidden;
+    }
+    .gate-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--orange), transparent);
+    }
+    .gate-icon {
+      width: 56px; height: 56px;
+      background: var(--highlight-bg);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 16px;
+      font-size: 24px;
+    }
+    .gate-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 24px; letter-spacing: 2px;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+    .gate-sub {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+    .gate-form {
+      display: flex; gap: 0;
+    }
+    .gate-input {
+      flex: 1; padding: 14px 16px;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 15px; font-weight: 500;
+      background: var(--bg);
+      border: 1px solid rgba(232,118,43,0.3);
+      border-right: none;
+      border-radius: 6px 0 0 6px;
+      color: var(--text-primary); outline: none;
+      transition: border-color 0.3s;
+    }
+    .gate-input::placeholder { color: var(--text-muted); }
+    .gate-input:focus { border-color: var(--orange); }
+    .gate-btn {
+      padding: 14px 22px;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 12px; letter-spacing: 1px; text-transform: uppercase;
+      background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+      color: #fff; border: 1px solid var(--orange);
+      border-radius: 0 6px 6px 0; cursor: pointer;
+      transition: all 0.3s; white-space: nowrap;
+    }
+    .gate-btn:hover {
+      background: linear-gradient(135deg, var(--orange-dark), #b85518);
+    }
+    .gate-error {
+      display: none; color: #c53030;
+      font-size: 13px; margin-top: 8px; text-align: left;
+    }
+    .gate-note {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 10px; color: var(--text-muted);
+      letter-spacing: 1px; margin-top: 12px;
+    }
+    .gate-perks {
+      text-align: left;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-light);
+    }
+    .gate-perk {
+      display: flex; align-items: flex-start; gap: 8px;
+      margin-bottom: 8px;
+    }
+    .gate-perk-icon { color: var(--orange); font-size: 12px; margin-top: 3px; flex-shrink: 0; }
+    .gate-perk-text { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
+
+    /* ═══ SCROLL CTA (visible when scrolling locked content) ═══ */
+    .scroll-cta {
+      position: fixed;
+      bottom: 24px; left: 50%; transform: translateX(-50%);
+      z-index: 90;
+      background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+      color: #fff;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 13px; letter-spacing: 1px;
+      padding: 12px 28px;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(232,118,43,0.4);
+      transition: all 0.3s;
+      border: none;
+    }
+    .scroll-cta:hover { transform: translateX(-50%) translateY(-2px); box-shadow: 0 6px 24px rgba(232,118,43,0.5); }
+    .scroll-cta.hidden { opacity: 0; pointer-events: none; }
+
+    /* ═══ SECTIONS ═══ */
+    .section {
+      margin-top: 32px;
+    }
+    .section-header {
+      background: linear-gradient(135deg, var(--dark-bg), var(--dark-mid));
+      padding: 14px 24px;
+      border-radius: 8px 8px 0 0;
+    }
+    .section-tag {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 10px; letter-spacing: 3px;
+      color: var(--orange); text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px; letter-spacing: 2px;
+      color: #ffffff; line-height: 1.1;
+    }
+    .section-body {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 8px 8px;
+      padding: 24px;
+    }
+    .section-intro {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    /* ═══ NUMBERED ITEMS ═══ */
+    .numbered-item {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-light);
+      font-size: 15px;
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+    .numbered-item:last-child { border-bottom: none; }
+    .numbered-item strong { color: var(--orange); }
+
+    /* ═══ DIAMOND ITEMS ═══ */
+    .diamond-item {
+      padding: 8px 0;
+      font-size: 15px;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+    .diamond-item strong { color: var(--orange); }
+
+    /* ═══ VOCAB ITEMS ═══ */
+    .vocab-item {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .vocab-item:last-child { border-bottom: none; }
+    .vocab-term {
+      font-size: 16px; font-weight: 700;
+      color: var(--orange);
+      margin-bottom: 2px;
+    }
+    .vocab-def {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* ═══ LESSON PLAN CARDS ═══ */
+    .lesson-card {
+      background: var(--highlight-bg);
+      border-left: 3px solid var(--orange);
+      padding: 16px 18px;
+      border-radius: 0 6px 6px 0;
+      margin-bottom: 14px;
+    }
+    .lesson-card:last-child { margin-bottom: 0; }
+    .lesson-day {
+      font-size: 15px; font-weight: 700;
+      color: var(--orange);
+      margin-bottom: 4px;
+    }
+    .lesson-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* ═══ CHAPTER Q GROUPS ═══ */
+    .chapter-group {
+      margin-bottom: 18px;
+    }
+    .chapter-group:last-child { margin-bottom: 0; }
+    .chapter-group-header {
+      background: linear-gradient(135deg, var(--dark-bg), var(--dark-mid));
+      padding: 10px 16px;
+      border-radius: 6px 6px 0 0;
+    }
+    .chapter-group-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 16px; letter-spacing: 2px;
+      color: #ffffff;
+    }
+    .chapter-group-body {
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 6px 6px;
+      padding: 14px 16px;
+    }
+    .chapter-q {
+      font-size: 14px;
+      color: var(--text-primary);
+      line-height: 1.6;
+      margin-bottom: 8px;
+    }
+    .chapter-q:last-child { margin-bottom: 0; }
+    .chapter-q strong { color: var(--orange); }
+
+    /* ═══ RESOURCE LINKS ═══ */
+    .resource-item {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .resource-item:last-child { border-bottom: none; }
+    .resource-name {
+      font-size: 16px; font-weight: 700;
+      color: var(--orange);
+      margin-bottom: 2px;
+    }
+    .resource-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin-bottom: 4px;
+    }
+    .resource-link {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 12px; letter-spacing: 1px;
+      color: var(--orange);
+      text-decoration: none;
+    }
+    .resource-link:hover { text-decoration: underline; }
+
+    /* ═══ FOOTER ═══ */
+    .book-footer {
+      text-align: center;
+      padding: 24px 20px;
+    }
+    .book-footer a {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px; letter-spacing: 2px;
+      color: var(--text-muted);
+      text-decoration: none; text-transform: uppercase;
+      transition: color 0.3s;
+    }
+    .book-footer a:hover { color: var(--orange); }
+
+    /* ═══ WHY SECTION ═══ */
+    .why-section {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 48px 20px 0;
+    }
+    .why-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px; letter-spacing: 4px;
+      color: var(--orange); text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .why-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 34px; letter-spacing: 3px;
+      color: var(--text-primary); line-height: 1;
+      margin-bottom: 24px;
+    }
+    .why-stat {
+      background: linear-gradient(135deg, var(--dark-bg), var(--dark-mid));
+      border-left: 4px solid var(--orange);
+      border-radius: 8px;
+      padding: 24px 28px;
+      margin-bottom: 28px;
+    }
+    .why-stat-number {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 42px; letter-spacing: 2px;
+      color: var(--orange); line-height: 1;
+      margin-bottom: 6px;
+    }
+    .why-stat-text {
+      font-size: 15px;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.6;
+    }
+    .why-body {
+      font-size: 17px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+    .why-underline {
+      text-decoration: none;
+      border-bottom: 3px solid var(--orange);
+      padding-bottom: 1px;
+    }
+
+    /* ═══ SUCCESS BANNER ═══ */
+    .success-banner {
+      display: none;
+      background: linear-gradient(135deg, var(--dark-bg), var(--dark-mid));
+      padding: 20px 24px;
+      border-radius: 8px;
+      text-align: center;
+      margin-top: 32px;
+    }
+    .success-banner.visible { display: block; }
+    .success-text {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 14px; letter-spacing: 1px;
+      color: var(--orange);
+    }
+
+    /* ═══ RESPONSIVE ═══ */
+    @media (max-width: 520px) {
+      .hero { padding: 32px 16px; }
+      .hero-cover { width: 100px; }
+      .hero-title { font-size: 28px; }
+      .why-section { padding: 36px 16px 0; }
+      .why-title { font-size: 28px; }
+      .why-stat { padding: 20px 20px; }
+      .why-stat-number { font-size: 36px; }
+      .guide-wrapper { padding: 0 16px 40px; }
+      .gate-wrapper { padding: 24px 16px 0; }
+      .gate-card { padding: 28px 20px; }
+      .gate-form { flex-direction: column; }
+      .gate-input { border-right: 1px solid rgba(232,118,43,0.3); border-radius: 6px; }
+      .gate-btn { border-radius: 6px; }
+      .section-body { padding: 18px; }
+      .section-header { padding: 12px 18px; }
+    }
+  </style>
+  <!-- Meta Pixel -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window,document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('set', 'autoConfig', false, '1514143590403922');
+  fbq('init', '1514143590403922');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1514143590403922&ev=PageView&noscript=1"/></noscript>
+</head>
+<body>
+
+  <!-- ═══ HERO ═══ -->
+  <header class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <img src="images/kingdom-forge-cover.jpg" alt="Kingdom Forge by Anders Edwards" class="hero-cover" width="120" loading="eager">
+      <div class="hero-label">// Thank You for Reading</div>
+      <h1 class="hero-title">Online Safety Discussion Guide</h1>
+      <p class="hero-desc">
+        Everything you need to turn Kingdom Forge into a real conversation about online safety &mdash; for families, classrooms, and book groups.
+      </p>
+    </div>
+  </header>
+
+  <!-- ═══ WHY THIS BOOK ═══ -->
+  <div class="why-section">
+    <div class="why-label">// Why This Book</div>
+    <div class="why-title">A Book That Teaches Online Safety</div>
+    <div class="why-stat">
+      <div class="why-stat-number">65,000+</div>
+      <div class="why-stat-text">Reports involving suspected online child exploitation were filed to NCMEC's CyberTipline in 2025 &mdash; a number that continues to climb every year.</div>
+    </div>
+    <p class="why-body">Online predators are using the gaming platforms our kids love to target them. And most kids have no idea it's happening.</p>
+    <p class="why-body">Kingdom Forge is a fun book kids will actually want to read &mdash; and it gives parents and teachers a natural way to start the conversation around online safety. <span class="why-underline">No lectures. Just a story that sticks.</span></p>
+  </div>
+
+  <!-- ═══ GATE CARD ═══ -->
+  <div class="gate-wrapper" id="gateWrapper">
+    <div class="gate-card">
+      <div class="gate-icon">&#128274;</div>
+      <div class="gate-title">Unlock the Full Guide</div>
+      <p class="gate-sub">Enter your email to instantly unlock the discussion guide, lesson plan, vocabulary, and safety resources below.</p>
+
+      <iframe name="mc_book_frame" style="display:none;"></iframe>
+      <form id="gateForm" action="https://andersedwards.us9.list-manage.com/subscribe/post?u=281067a600de8fb2ac46904df&amp;id=eca556c2a0&amp;f_id=009919e1f0" method="POST" target="mc_book_frame" onsubmit="return handleGateSubmit()">
+        <input type="hidden" name="SOURCE" value="KF Book">
+        <div aria-hidden="true" style="position: absolute; left: -5000px;">
+          <input type="text" name="b_281067a600de8fb2ac46904df_eca556c2a0" tabindex="-1" value="">
+        </div>
+        <div class="gate-form">
+          <input type="email" name="EMAIL" id="gateEmail" class="gate-input" placeholder="Your email address..." required>
+          <button type="submit" id="gateBtn" class="gate-btn">Unlock</button>
+        </div>
+        <div id="gateError" class="gate-error"></div>
+        <div class="gate-note">// No spam &middot; Unsubscribe anytime</div>
+      </form>
+
+      <div class="gate-perks">
+        <div class="gate-perk">
+          <span class="gate-perk-icon">&#10095;</span>
+          <span class="gate-perk-text">12 family conversation starters</span>
+        </div>
+        <div class="gate-perk">
+          <span class="gate-perk-icon">&#10095;</span>
+          <span class="gate-perk-text">5-day classroom lesson plan</span>
+        </div>
+        <div class="gate-perk">
+          <span class="gate-perk-icon">&#10095;</span>
+          <span class="gate-perk-text">Vocabulary, warning signs &amp; chapter questions</span>
+        </div>
+        <div class="gate-perk">
+          <span class="gate-perk-icon">&#10095;</span>
+          <span class="gate-perk-text">Curated online safety resources</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ FLOATING CTA (shows when scrolling behind blur) ═══ -->
+  <button class="scroll-cta" id="scrollCta" onclick="scrollToTop()">&#128274; Unlock the Full Guide</button>
+
+  <!-- ═══ GUIDE CONTENT ═══ -->
+  <div class="guide-wrapper">
+
+    <div class="success-banner" id="successBanner">
+      <div class="success-text">&#10003; Guide unlocked</div>
+    </div>
+
+    <div class="guide-content locked" id="guideContent">
+
+      <!-- SECTION 1: CONVERSATION STARTERS -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-tag">// Section 1</div>
+          <div class="section-title">Family Conversation Starters</div>
+        </div>
+        <div class="section-body">
+          <p class="section-intro">Use these after reading the book together, or at the dinner table. There are no wrong answers &mdash; the goal is to get kids talking.</p>
+          <div class="numbered-item"><strong>1.</strong> Have you ever had a friend online that you've never met in person? What do you know about them &mdash; really?</div>
+          <div class="numbered-item"><strong>2.</strong> If someone online asked you to keep a secret from your parents, what would you do? Why do you think they'd ask that?</div>
+          <div class="numbered-item"><strong>3.</strong> What's the difference between a friend you see every day and a friend who only exists on a screen?</div>
+          <div class="numbered-item"><strong>4.</strong> Noah didn't tell anyone what was happening with Jax for a long time. Why do you think it's hard to speak up?</div>
+          <div class="numbered-item"><strong>5.</strong> What are three things you would never share with someone online, even if they felt like a close friend?</div>
+          <div class="numbered-item"><strong>6.</strong> If a game or app made you feel uncomfortable or scared, who would you talk to about it?</div>
+          <div class="numbered-item"><strong>7.</strong> Do you think Noah should have trusted Jax earlier in the story? What were the signs that something wasn't right?</div>
+          <div class="numbered-item"><strong>8.</strong> Has a game or app ever made you feel like you needed to keep playing even when you didn't want to? What made it hard to stop?</div>
+          <div class="numbered-item"><strong>9.</strong> What would you do if a friend told you someone online was asking them weird questions or making them uncomfortable?</div>
+          <div class="numbered-item"><strong>10.</strong> Why do you think predators target kids through games instead of just talking to them at school or in public?</div>
+          <div class="numbered-item"><strong>11.</strong> Noah felt invisible at school. Do you think that made him more vulnerable online? Why?</div>
+          <div class="numbered-item"><strong>12.</strong> If you could give Noah one piece of advice at the beginning of the book, what would it be?</div>
+        </div>
+      </div>
+
+      <!-- SECTION 2: WARNING SIGNS -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-tag">// Section 2</div>
+          <div class="section-title">Warning Signs to Watch For</div>
+        </div>
+        <div class="section-body">
+          <p class="section-intro">These are behaviors that show up in Kingdom Forge &mdash; and in real life. If you notice any of these in a child, it's worth starting a conversation.</p>
+          <div class="diamond-item"><strong>&#9670;</strong>&nbsp; Becoming secretive about who they're talking to online</div>
+          <div class="diamond-item"><strong>&#9670;</strong>&nbsp; Quickly switching screens or closing apps when you walk in</div>
+          <div class="diamond-item"><strong>&#9670;</strong>&nbsp; Withdrawing from family or real-life friends</div>
+          <div class="diamond-item"><strong>&#9670;</strong>&nbsp; Receiving gifts, game currency, or in-app items from unknown people</div>
+          <div class="diamond-item"><strong>&#9670;</strong>&nbsp; Talking about an online "friend" who is much older</div>
+          <div class="diamond-item"><strong>&#9670;</strong>&nbsp; Getting upset or anxious when they can't get online</div>
+          <div class="diamond-item"><strong>&#9670;</strong>&nbsp; Being asked to move a conversation to a different, more private platform</div>
+          <div class="diamond-item"><strong>&#9670;</strong>&nbsp; An online contact asking them to keep the relationship a secret</div>
+        </div>
+      </div>
+
+      <!-- SECTION 3: VOCABULARY -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-tag">// Section 3</div>
+          <div class="section-title">Vocabulary &amp; Key Terms</div>
+        </div>
+        <div class="section-body">
+          <p class="section-intro">These terms come up in the book and in real online safety conversations. Great for classroom word walls or family discussions.</p>
+          <div class="vocab-item">
+            <div class="vocab-term">Online Grooming</div>
+            <div class="vocab-def">When someone builds trust with a child online in order to manipulate or exploit them. It often starts with friendship and flattery.</div>
+          </div>
+          <div class="vocab-item">
+            <div class="vocab-term">Catfishing</div>
+            <div class="vocab-def">Pretending to be someone you're not online &mdash; using a fake name, age, photo, or personality to deceive someone.</div>
+          </div>
+          <div class="vocab-item">
+            <div class="vocab-term">Digital Footprint</div>
+            <div class="vocab-def">The trail of data you leave behind when you use the internet &mdash; posts, messages, photos, game activity, and more.</div>
+          </div>
+          <div class="vocab-item">
+            <div class="vocab-term">Personally Identifiable Information (PII)</div>
+            <div class="vocab-def">Any information that can be used to identify who you are or where you live &mdash; your real name, school, address, phone number, or photos.</div>
+          </div>
+          <div class="vocab-item">
+            <div class="vocab-term">Trusted Adult</div>
+            <div class="vocab-def">A parent, teacher, counselor, or other grown-up a child can go to when something online feels wrong or unsafe.</div>
+          </div>
+          <div class="vocab-item">
+            <div class="vocab-term">In-Game Currency / Gifting</div>
+            <div class="vocab-def">Virtual money or items inside a game. Predators sometimes use gifts to build trust and create a sense of obligation.</div>
+          </div>
+          <div class="vocab-item">
+            <div class="vocab-term">Platform Hopping</div>
+            <div class="vocab-def">When someone asks to move a conversation from a public game chat to a private app like Discord, Snapchat, or text &mdash; a common grooming tactic.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 4: LESSON PLAN -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-tag">// Section 4</div>
+          <div class="section-title">Suggested Lesson Plan Outline</div>
+        </div>
+        <div class="section-body">
+          <p class="section-intro">A flexible 5-day framework. Adapt it to fit your classroom &mdash; this works for read-alouds, independent reading, or book clubs.</p>
+          <div class="lesson-card">
+            <div class="lesson-day">Day 1 &mdash; Hook &amp; Introduction</div>
+            <div class="lesson-desc">Ask: "How many of you play games online? Have you ever talked to someone you don't know?" Introduce the book and read the first few chapters together. Discuss: What do we know about Noah? About Jax?</div>
+          </div>
+          <div class="lesson-card">
+            <div class="lesson-day">Day 2 &mdash; Building Trust (and Red Flags)</div>
+            <div class="lesson-desc">Continue reading. Pause to identify the moments where Jax is building trust with Noah. Introduce vocabulary: grooming, catfishing, platform hopping. Activity: students list 3 red flags they noticed in the story so far.</div>
+          </div>
+          <div class="lesson-card">
+            <div class="lesson-day">Day 3 &mdash; The Turn</div>
+            <div class="lesson-desc">Read through the turning point. Group discussion: Why didn't Noah tell anyone sooner? What made it hard? Introduce the concept of a "trusted adult." Activity: each student writes down 3 trusted adults in their life.</div>
+          </div>
+          <div class="lesson-card">
+            <div class="lesson-day">Day 4 &mdash; Resolution &amp; Real Life</div>
+            <div class="lesson-desc">Finish the book. Connect to the real world: share the NCMEC stat (65,000+ reports in 2025). Discuss what kids can do to stay safe. Activity: small groups create a "Digital Safety Pledge" &mdash; 5 rules they'd follow online.</div>
+          </div>
+          <div class="lesson-card">
+            <div class="lesson-day">Day 5 &mdash; Creative Response</div>
+            <div class="lesson-desc">Students choose one: write a letter to Noah with advice, create a poster about online safety, or write an alternate ending where Noah tells a trusted adult sooner. Share and discuss.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 5: CHAPTER-BY-CHAPTER -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-tag">// Section 5</div>
+          <div class="section-title">Chapter-by-Chapter Questions</div>
+        </div>
+        <div class="section-body">
+          <p class="section-intro">Use these as check-in questions while reading. They work for classroom discussion, reading journals, or one-on-one conversations at home.</p>
+
+          <div class="chapter-group">
+            <div class="chapter-group-header">
+              <div class="chapter-group-title">Early Chapters &mdash; Meeting Noah &amp; Kingdom Forge</div>
+            </div>
+            <div class="chapter-group-body">
+              <div class="chapter-q"><strong>&#8227;</strong> How does Noah feel about school and his real life? Why does Kingdom Forge appeal to him?</div>
+              <div class="chapter-q"><strong>&#8227;</strong> What is your first impression of Jax? Does he seem like a good friend?</div>
+              <div class="chapter-q"><strong>&#8227;</strong> Why do you think Noah connects with Jax so quickly? What needs is Jax filling?</div>
+            </div>
+          </div>
+
+          <div class="chapter-group">
+            <div class="chapter-group-header">
+              <div class="chapter-group-title">Middle Chapters &mdash; Trust &amp; Secrets</div>
+            </div>
+            <div class="chapter-group-body">
+              <div class="chapter-q"><strong>&#8227;</strong> What starts to change about Jax's behavior? When do you first feel something is off?</div>
+              <div class="chapter-q"><strong>&#8227;</strong> Why does Noah keep going along with things even when he's uncomfortable?</div>
+              <div class="chapter-q"><strong>&#8227;</strong> What does "the more Noah plays, the more Jax starts taking" mean? What is Jax taking?</div>
+            </div>
+          </div>
+
+          <div class="chapter-group">
+            <div class="chapter-group-header">
+              <div class="chapter-group-title">Late Chapters &mdash; The Truth</div>
+            </div>
+            <div class="chapter-group-body">
+              <div class="chapter-q"><strong>&#8227;</strong> How does Noah find out the truth about Jax? How does he react?</div>
+              <div class="chapter-q"><strong>&#8227;</strong> What gives Noah the courage to finally tell someone? What would you have done?</div>
+              <div class="chapter-q"><strong>&#8227;</strong> How is Noah different at the end of the book compared to the beginning?</div>
+            </div>
+          </div>
+
+          <div class="chapter-group">
+            <div class="chapter-group-header">
+              <div class="chapter-group-title">After Reading &mdash; Reflect &amp; Apply</div>
+            </div>
+            <div class="chapter-group-body">
+              <div class="chapter-q"><strong>&#8227;</strong> Could this story happen in real life? Do you think it already has?</div>
+              <div class="chapter-q"><strong>&#8227;</strong> What's one thing you'll do differently online after reading this book?</div>
+              <div class="chapter-q"><strong>&#8227;</strong> If you could recommend this book to one person, who would it be and why?</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 6: RESOURCES -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-tag">// Section 6</div>
+          <div class="section-title">Online Safety Resources</div>
+        </div>
+        <div class="section-body">
+          <div class="resource-item">
+            <div class="resource-name">NetSmartz (NCMEC)</div>
+            <div class="resource-desc">Free age-appropriate videos, games, and activities from the National Center for Missing &amp; Exploited Children.</div>
+            <a href="https://www.missingkids.org/netsmartz/resources" class="resource-link" target="_blank">missingkids.org/netsmartz &rarr;</a>
+          </div>
+          <div class="resource-item">
+            <div class="resource-name">Common Sense Media</div>
+            <div class="resource-desc">Age-based ratings, expert reviews, and practical online safety guidance for families and educators.</div>
+            <a href="https://www.commonsensemedia.org/articles/online-safety" class="resource-link" target="_blank">commonsensemedia.org &rarr;</a>
+          </div>
+          <div class="resource-item">
+            <div class="resource-name">Family Online Safety Institute</div>
+            <div class="resource-desc">Research-based tools and the CALMER framework for helping kids navigate online risks.</div>
+            <a href="https://fosi.org/" class="resource-link" target="_blank">fosi.org &rarr;</a>
+          </div>
+          <div class="resource-item">
+            <div class="resource-name">NCMEC: Is Your Child Safe Online?</div>
+            <div class="resource-desc">A practical parent's guide to protecting kids on gaming platforms, social media, and more.</div>
+            <a href="https://www.missingkids.org/blog/2025/is-your-child-safe-online-protecting-kids-in-a-digital-world" class="resource-link" target="_blank">missingkids.org &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /guide-content -->
+  </div><!-- /guide-wrapper -->
+
+  <div class="book-footer">
+    <a href="https://www.andersedwards.com">andersedwards.com</a>
+  </div>
+
+  <script>
+    // ═══ GATE LOGIC ═══
+    function handleGateSubmit() {
+      var email = document.getElementById('gateEmail').value.trim();
+      var errorEl = document.getElementById('gateError');
+
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        errorEl.textContent = 'Please enter a valid email address.';
+        errorEl.style.display = 'block';
+        return false;
+      }
+
+      errorEl.style.display = 'none';
+      document.getElementById('gateBtn').disabled = true;
+      document.getElementById('gateBtn').textContent = 'Unlocking...';
+
+      // Submit to Mailchimp (form handles this via iframe)
+      // Then unlock the content
+      setTimeout(function() { unlockGuide(); }, 1200);
+      return true;
+    }
+
+    function unlockGuide() {
+      // Collapse gate card
+      document.getElementById('gateWrapper').classList.add('hidden');
+
+      // Remove blur
+      document.getElementById('guideContent').classList.remove('locked');
+
+      // Remove floating CTA
+      var cta = document.getElementById('scrollCta');
+      if (cta) cta.remove();
+      isLocked = false;
+
+      // Show success banner
+      document.getElementById('successBanner').classList.add('visible');
+
+      // Track
+      if (typeof fbq === 'function') fbq('track', 'Lead', { content_name: 'KF Book QR' });
+
+      // Remember unlock
+      try { sessionStorage.setItem('kf_guide_unlocked', '1'); } catch(e) {}
+    }
+
+    // Show/hide floating CTA based on scroll position relative to gate card
+    var scrollCta = document.getElementById('scrollCta');
+    var isLocked = true;
+    window.addEventListener('scroll', function() {
+      if (!isLocked) return;
+      var gate = document.getElementById('gateWrapper');
+      if (gate) {
+        var rect = gate.getBoundingClientRect();
+        scrollCta.style.opacity = rect.bottom < 0 ? '1' : '0';
+      }
+    });
+
+    function scrollToTop() {
+      var gate = document.getElementById('gateWrapper');
+      if (gate) gate.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    // Check for ?unlock param or session memory
+    var params = new URLSearchParams(window.location.search);
+    if (params.get('unlock') === '1') {
+      unlockGuide();
+    } else {
+      try {
+        if (sessionStorage.getItem('kf_guide_unlocked') === '1') {
+          unlockGuide();
+        }
+      } catch(e) {}
+    }
+  </script>
+</body>
+</html>

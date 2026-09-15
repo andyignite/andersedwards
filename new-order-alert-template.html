@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>New Order — Action Required</title>
+  <!--[if mso]>
+  <noscript>
+    <xml>
+      <o:OfficeDocumentSettings>
+        <o:PixelsPerInch>96</o:PixelsPerInch>
+      </o:OfficeDocumentSettings>
+    </xml>
+  </noscript>
+  <![endif]-->
+  <style>
+    body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+    table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+    img { -ms-interpolation-mode: bicubic; border: 0; height: auto; line-height: 100%; outline: none; text-decoration: none; }
+    body { margin: 0; padding: 0; width: 100% !important; height: 100% !important; }
+    @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap');
+    @media only screen and (max-width: 600px) {
+      .email-container { width: 100% !important; }
+      .mobile-padding { padding-left: 20px !important; padding-right: 20px !important; }
+      .due-date-huge { font-size: 48px !important; }
+    }
+  </style>
+</head>
+<body style="margin: 0; padding: 0; background-color: #f5f1ec; font-family: 'Rajdhani', Arial, Helvetica, sans-serif;">
+  <!-- Preheader -->
+  <div style="display: none; max-height: 0; overflow: hidden; font-size: 1px; line-height: 1px; color: #f5f1ec;">
+    New order from {{1.object.customer_details.name}} — ship by {{formatDate(addDays(now; 2); "MMM D")}}.
+  </div>
+
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: #f5f1ec;">
+    <tr>
+      <td align="center" style="padding: 20px 10px;">
+        <table role="presentation" class="email-container" width="600" cellpadding="0" cellspacing="0" border="0" style="max-width: 600px; width: 100%;">
+
+          <!-- HEADER (DARK) -->
+          <tr>
+            <td style="background: linear-gradient(135deg, #0f1820 0%, #152530 40%, #1a2a25 100%); padding: 28px 40px 22px; text-align: center; border-radius: 6px 6px 0 0;">
+              <p style="font-family: 'Share Tech Mono', 'Courier New', monospace; font-size: 10px; letter-spacing: 3px; color: #4ecdc4; text-transform: uppercase; margin: 0 0 8px;">// Incoming Order</p>
+              <h1 style="font-family: 'Bebas Neue', Impact, sans-serif; font-size: 34px; letter-spacing: 3px; color: #ffffff; margin: 0; line-height: 1.1;">New Order Received</h1>
+            </td>
+          </tr>
+
+          <!-- DUE DATE (HUGE ORANGE) -->
+          <tr>
+            <td style="background: #f5f1ec; padding: 28px 20px 8px; text-align: center;">
+              <p style="font-family: 'Share Tech Mono', 'Courier New', monospace; font-size: 11px; letter-spacing: 4px; color: #2e7d7b; text-transform: uppercase; margin: 0 0 10px;">// Ship By</p>
+              <div style="background: linear-gradient(135deg, #e05a2b 0%, #c94a1f 100%); border-radius: 8px; padding: 24px 20px; box-shadow: 0 6px 20px rgba(224,90,43,0.25);">
+                <p class="due-date-huge" style="font-family: 'Bebas Neue', Impact, sans-serif; font-size: 56px; letter-spacing: 3px; color: #ffffff; margin: 0; line-height: 1;">
+                  {{formatDate(addDays(now; 2); "dddd, MMM D")}}
+                </p>
+                <p style="font-family: 'Rajdhani', Arial, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 2px; color: #ffe3d6; text-transform: uppercase; margin: 10px 0 0;">
+                  2-Day Shipping Promise
+                </p>
+              </div>
+            </td>
+          </tr>
+
+          <!-- PIRATE SHIP CTA -->
+          <tr>
+            <td class="mobile-padding" style="background-color: #f5f1ec; padding: 24px 40px 8px; text-align: center;">
+              <a href="https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID_HERE" target="_blank" style="display: inline-block; background: #2c2c3e; color: #4ecdc4; font-family: 'Rajdhani', Arial, sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; padding: 14px 32px; border-radius: 4px; border: 2px solid #4ecdc4;">
+                &#9875; Open Pirate Ship Sheet
+              </a>
+              <p style="font-family: 'Rajdhani', Arial, sans-serif; font-size: 13px; color: #4a5568; margin: 12px 0 0;">
+                Add this order's details, then upload to Pirate Ship.
+              </p>
+            </td>
+          </tr>
+
+          <!-- CUSTOMER BLOCK -->
+          <tr>
+            <td class="mobile-padding" style="background-color: #f5f1ec; padding: 24px 40px 8px;">
+              <p style="font-family: 'Share Tech Mono', 'Courier New', monospace; font-size: 10px; letter-spacing: 3px; color: #2e7d7b; text-transform: uppercase; margin: 0 0 10px;">// Customer</p>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background: #ffffff; border: 1px solid #d4cfc8; border-radius: 6px;">
+                <tr>
+                  <td style="padding: 18px 24px;">
+                    <p style="font-family: 'Bebas Neue', Impact, sans-serif; font-size: 22px; letter-spacing: 1px; color: #2c2c3e; margin: 0 0 6px;">
+                      {{1.object.customer_details.name}}
+                    </p>
+                    <p style="font-family: 'Rajdhani', Arial, sans-serif; font-size: 14px; color: #4a5568; margin: 0 0 2px;">
+                      <a href="mailto:{{1.object.customer_details.email}}" style="color: #2e7d7b; text-decoration: none;">{{1.object.customer_details.email}}</a>
+                    </p>
+                    <p style="font-family: 'Rajdhani', Arial, sans-serif; font-size: 14px; color: #4a5568; margin: 0;">
+                      {{1.object.customer_details.phone}}
+                    </p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- SHIPPING ADDRESS -->
+          <tr>
+            <td class="mobile-padding" style="background-color: #f5f1ec; padding: 24px 40px 8px;">
+              <p style="font-family: 'Share Tech Mono', 'Courier New', monospace; font-size: 10px; letter-spacing: 3px; color: #2e7d7b; text-transform: uppercase; margin: 0 0 10px;">// Ship To</p>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background: #ffffff; border: 1px solid #d4cfc8; border-radius: 6px;">
+                <tr>
+                  <td style="padding: 18px 24px;">
+                    <p style="font-family: 'Rajdhani', Arial, sans-serif; font-size: 16px; font-weight: 600; color: #2c2c3e; line-height: 1.6; margin: 0;">
+                      {{1.object.collected_information.shipping_details.name}}<br>
+                      {{1.object.collected_information.shipping_details.address.line1}}<br>
+                      {{1.object.collected_information.shipping_details.address.line2}}
+                      {{1.object.collected_information.shipping_details.address.city}}, {{1.object.collected_information.shipping_details.address.state}} {{1.object.collected_information.shipping_details.address.postal_code}}<br>
+                      {{1.object.collected_information.shipping_details.address.country}}
+                    </p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- ORDER DETAILS -->
+          <tr>
+            <td class="mobile-padding" style="background-color: #f5f1ec; padding: 24px 40px 8px;">
+              <p style="font-family: 'Share Tech Mono', 'Courier New', monospace; font-size: 10px; letter-spacing: 3px; color: #2e7d7b; text-transform: uppercase; margin: 0 0 12px;">// Order Details</p>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background: #ffffff; border: 1px solid #d4cfc8; border-radius: 6px;">
+                <tr>
+                  <td style="padding: 18px 24px; border-bottom: 1px solid #ede8e1;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                      <tr>
+                        <td style="font-family: 'Rajdhani', Arial, sans-serif; font-size: 13px; color: #4a5568;">Order Number</td>
+                        <td style="font-family: 'Share Tech Mono', 'Courier New', monospace; font-size: 12px; color: #2c2c3e; text-align: right;">{{1.object.id}}</td>
+                      </tr>
+                      <tr>
+                        <td style="font-family: 'Rajdhani', Arial, sans-serif; font-size: 13px; color: #4a5568; padding-top: 6px;">Order Date</td>
+                        <td style="font-family: 'Rajdhani', Arial, sans-serif; font-size: 13px; color: #2c2c3e; text-align: right; padding-top: 6px;">{{formatDate(1.created; "MMM D, YYYY h:mm A")}}</td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+
+                <!-- Line Items -->
+                <tr>
+                  <td style="padding: 18px 24px; border-bottom: 1px solid #ede8e1;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                      <tr>
+                        <td style="font-family: 'Bebas Neue', Impact, sans-serif; font-size: 18px; letter-spacing: 1px; color: #2c2c3e;">{{21.data.data[].description}}</td>
+                        <td style="font-family: 'Rajdhani', Arial, sans-serif; font-size: 16px; font-weight: 600; color: #2c2c3e; text-align: right;">${{formatNumber(21.data.data[].amount_subtotal / 100; 2)}}</td>
+                      </tr>
+                      <tr>
+                        <td style="font-family: 'Rajdhani', Arial, sans-serif; font-size: 13px; color: #e05a2b; font-weight: 600; padding-top: 4px;">Qty: {{21.data.data[].quantity}}</td>
+                        <td></td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+
+                <!-- Totals -->
+                <tr>
+                  <td style="padding: 18px 24px;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                      <tr>
+                        <td style="font-family: 'Rajdhani', Arial, sans-serif; font-size: 14px; color: #4a5568;">Subtotal</td>
+                        <td style="font-family: 'Rajdhani', Arial, sans-serif; font-size: 14px; color: #2c2c3e; text-align: right;">${{formatNumber(1.object.amount_subtotal / 100; 2)}}</td>
+                      </tr>
+                      <tr>
+                        <td style="font-family: 'Rajdhani', Arial, sans-serif; font-size: 14px; color: #4a5568; padding-top: 4px;">Shipping</td>
+                        <td style="font-family: 'Rajdhani', Arial, sans-serif; font-size: 14px; color: #2c2c3e; text-align: right; padding-top: 4px;">${{formatNumber(1.object.shipping_cost.amount_total / 100; 2)}}</td>
+                      </tr>
+                      <tr>
+                        <td style="font-family: 'Bebas Neue', Impact, sans-serif; font-size: 18px; letter-spacing: 1px; color: #2c2c3e; padding-top: 10px; border-top: 1px solid #ede8e1;">Total</td>
+                        <td style="font-family: 'Bebas Neue', Impact, sans-serif; font-size: 20px; letter-spacing: 1px; color: #e05a2b; text-align: right; padding-top: 10px; border-top: 1px solid #ede8e1;">${{formatNumber(1.object.amount_total / 100; 2)}}</td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- CHECKLIST -->
+          <tr>
+            <td class="mobile-padding" style="background-color: #f5f1ec; padding: 24px 40px 8px;">
+              <p style="font-family: 'Share Tech Mono', 'Courier New', monospace; font-size: 10px; letter-spacing: 3px; color: #2e7d7b; text-transform: uppercase; margin: 0 0 12px;">// Checklist</p>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background: #ffffff; border: 1px solid #d4cfc8; border-radius: 6px;">
+                <tr>
+                  <td style="padding: 18px 24px;">
+                    <p style="font-family: 'Rajdhani', Arial, sans-serif; font-size: 15px; color: #2c2c3e; line-height: 1.9; margin: 0;">
+                      &#9744; &nbsp; Sign book(s)<br>
+                      &#9744; &nbsp; Add bookmark + character card<br>
+                      &#9744; &nbsp; Package securely<br>
+                      &#9744; &nbsp; Add order to Pirate Ship sheet<br>
+                      &#9744; &nbsp; Print label + drop off
+                    </p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- FOOTER (DARK) -->
+          <tr>
+            <td style="background: linear-gradient(180deg, #152530 0%, #0f1820 100%); padding: 20px 40px; text-align: center; border-radius: 0 0 6px 6px; margin-top: 20px;">
+              <p style="font-family: 'Share Tech Mono', 'Courier New', monospace; font-size: 10px; color: #556570; letter-spacing: 2px; margin: 0;">
+                // Anders Edwards &middot; Internal Order Alert
+              </p>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
