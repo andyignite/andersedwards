@@ -3,29 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shop | Anders Edwards | Signed Copies of Erased</title>
-  <meta name="description" content="Shop signed copies of Erased and What Happened to Ava? by YA author Anders Edwards. Hardcover, paperback, and bundle options available.">
+  <title>Where to Buy | Anders Edwards Books</title>
+  <meta name="description" content="Buy books by Anders Edwards — Erased, Kingdom Forge, and What Happened to Ava? Available on Amazon, Apple Books, Barnes & Noble, and Kobo.">
   <link rel="canonical" href="https://www.andersedwards.com/shop">
   <!-- Open Graph -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Shop Signed Copies | Anders Edwards">
-  <meta property="og:description" content="Get signed copies of Erased and What Happened to Ava? by Anders Edwards. Hardcover, paperback, and bundle options with free US shipping.">
+  <meta property="og:title" content="Where to Buy | Anders Edwards Books">
+  <meta property="og:description" content="Buy books by Anders Edwards — Erased, Kingdom Forge, and What Happened to Ava? Available on Amazon, Apple Books, Barnes & Noble, and Kobo.">
   <meta property="og:url" content="https://www.andersedwards.com/shop">
   <meta property="og:image" content="https://www.andersedwards.com/images/erased-cover.jpg">
   <meta property="og:site_name" content="Anders Edwards">
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Shop Signed Copies | Anders Edwards">
-  <meta name="twitter:description" content="Get signed copies of Erased and What Happened to Ava? Hardcover, paperback, and bundle options with free US shipping.">
+  <meta name="twitter:title" content="Where to Buy | Anders Edwards Books">
+  <meta name="twitter:description" content="Buy books by Anders Edwards — Erased, Kingdom Forge, and What Happened to Ava? Available on Amazon, Apple Books, Barnes & Noble, and Kobo.">
   <meta name="twitter:image" content="https://www.andersedwards.com/images/erased-cover.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@300;400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
   <style>
-    /* ═══════════════════════════════════════════
-       RESET & BASE
-       ═══════════════════════════════════════════ */
+    /* ═══ RESET & BASE ═══ */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
@@ -37,9 +35,7 @@
     img { max-width: 100%; display: block; }
     a { text-decoration: none; }
 
-    /* ═══════════════════════════════════════════
-       COLOR VARIABLES
-       ═══════════════════════════════════════════ */
+    /* ═══ COLORS ═══ */
     :root {
       --dark-bg: #050a0d;
       --dark-bg-2: #0d1a20;
@@ -56,9 +52,7 @@
       --cream: #e8f0ee;
     }
 
-    /* ═══════════════════════════════════════════
-       FIXED NAV
-       ═══════════════════════════════════════════ */
+    /* ═══ FIXED NAV ═══ */
     .ae-nav {
       position: fixed; top: 0; left: 0; right: 0;
       height: 50px;
@@ -89,9 +83,7 @@
       color: #e8f0ee; font-size: 20px; cursor: pointer;
     }
 
-    /* ═══════════════════════════════════════════
-       HEADER (DARK)
-       ═══════════════════════════════════════════ */
+    /* ═══ HEADER ═══ */
     .ae-header {
       position: relative;
       width: 100%;
@@ -107,8 +99,7 @@
     }
 
     .ae-grid-bg {
-      position: absolute;
-      inset: 0;
+      position: absolute; inset: 0;
       background-image:
         linear-gradient(rgba(46,125,123,0.07) 1px, transparent 1px),
         linear-gradient(90deg, rgba(46,125,123,0.07) 1px, transparent 1px);
@@ -121,11 +112,9 @@
     }
 
     .ae-scanlines {
-      position: absolute;
-      inset: 0;
+      position: absolute; inset: 0;
       background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.12) 2px, rgba(0,0,0,0.12) 4px);
-      pointer-events: none;
-      z-index: 2;
+      pointer-events: none; z-index: 2;
     }
 
     .ae-glow-left {
@@ -141,7 +130,6 @@
       pointer-events: none;
     }
 
-    /* Corner brackets */
     .ae-bracket {
       position: absolute; width: 20px; height: 20px;
       border-color: var(--orange); border-style: solid; opacity: 0.5;
@@ -157,7 +145,6 @@
       padding: 30px 40px;
       max-width: 900px; width: 100%;
     }
-
 
     .ae-label-top {
       font-family: 'Share Tech Mono', monospace;
@@ -175,6 +162,13 @@
       margin-bottom: 12px;
     }
 
+    .ae-header-sub {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 16px;
+      color: rgba(232,240,238,0.6);
+      letter-spacing: 1px;
+    }
+
     .ae-divider {
       display: flex; align-items: center; justify-content: center;
       gap: 12px; margin: 12px 0 16px;
@@ -183,9 +177,7 @@
     .ae-divider-line.right { background: linear-gradient(90deg, var(--orange), transparent); }
     .ae-divider-diamond { width: 6px; height: 6px; background: var(--orange); transform: rotate(45deg); }
 
-    /* ═══════════════════════════════════════════
-       SHOP SECTION (LIGHT BACKGROUND)
-       ═══════════════════════════════════════════ */
+    /* ═══ BOOKS SECTION ═══ */
     .ae-shop {
       background: var(--light-bg);
       position: relative;
@@ -194,320 +186,137 @@
 
     .ae-shop::before {
       content: '';
-      position: absolute;
-      inset: 0;
+      position: absolute; inset: 0;
       background-image:
         linear-gradient(rgba(46,125,123,0.03) 1px, transparent 1px),
         linear-gradient(90deg, rgba(46,125,123,0.03) 1px, transparent 1px);
       background-size: 60px 60px;
-      pointer-events: none;
-      z-index: 0;
+      pointer-events: none; z-index: 0;
     }
 
     .ae-shop-inner {
-      max-width: 1000px;
+      max-width: 900px;
       margin: 0 auto;
       position: relative;
       z-index: 2;
     }
 
-    .ae-products-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      margin-bottom: 60px;
-    }
-
-    .ae-product-card {
-      position: relative;
+    /* Book row */
+    .ae-book-row {
+      display: flex;
+      gap: 40px;
+      align-items: flex-start;
       background: #fff;
       border: 1px solid var(--light-border);
-      border-radius: 6px;
-      padding: 24px;
-      transition: all 0.3s ease;
-      display: flex;
-      flex-direction: column;
+      border-radius: 8px;
+      padding: 36px;
+      margin-bottom: 28px;
       border-top: 3px solid;
-      border-top-image: linear-gradient(90deg, var(--orange), var(--teal)) 1;
+      border-image: linear-gradient(90deg, var(--orange), var(--teal)) 1;
       box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+      transition: all 0.3s ease;
     }
 
-    .ae-product-card:hover {
-      transform: translateY(-4px);
+    .ae-book-row:hover {
+      transform: translateY(-3px);
       box-shadow: 0 8px 32px rgba(0,0,0,0.1);
     }
 
-    .ae-product-badge {
-      position: absolute; top: -12px; right: 20px;
-      background: linear-gradient(135deg, var(--orange), var(--orange-dark));
-      color: #fff;
+    .ae-book-cover {
+      flex-shrink: 0;
+      width: 160px;
+    }
+
+    .ae-book-cover img {
+      width: 160px;
+      border-radius: 4px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    }
+
+    .ae-book-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ae-book-label {
       font-family: 'Share Tech Mono', monospace;
-      font-size: 9px; letter-spacing: 1px;
-      text-transform: uppercase;
-      padding: 6px 12px; border-radius: 4px;
-      box-shadow: 0 4px 12px rgba(224,90,43,0.3);
-      line-height: 1.4; text-align: center;
+      font-size: 10px; letter-spacing: 3px;
+      color: var(--orange); text-transform: uppercase;
+      opacity: 0.8; margin-bottom: 6px;
     }
 
-    .ae-product-badge.teal {
-      background: linear-gradient(135deg, var(--teal), var(--teal-dim));
-      box-shadow: 0 4px 12px rgba(78,205,196,0.3);
+    .ae-book-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px; letter-spacing: 2px;
+      color: var(--light-text);
+      line-height: 1.1; margin-bottom: 2px;
     }
 
-    .ae-product-images {
-      display: flex;
-      gap: 16px;
-      margin-bottom: 20px;
-      justify-content: center;
-      align-items: center;
-      height: 240px;
-    }
-
-    .ae-product-image {
-      position: relative;
-      overflow: hidden;
-      border-radius: 4px;
-      background: #f9f7f3;
-    }
-
-    .ae-product-image img {
-      width: auto;
-      height: 220px;
-      object-fit: contain;
-      display: block;
-      border-radius: 4px;
-      transition: transform 0.3s ease;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
-    }
-
-    .ae-product-card:hover .ae-product-image img {
-      transform: scale(1.03);
-    }
-
-    /* Bundle stacked/offset images */
-    .ae-bundle-stack {
-      position: relative;
-      width: 180px;
-      height: 220px;
-    }
-    .ae-bundle-stack img {
-      position: absolute;
-      border-radius: 4px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
-      object-fit: cover;
-    }
-    .ae-bundle-back {
-      top: 0; left: 0;
-      width: 120px; height: 180px;
-      z-index: 1;
-      transform: rotate(-4deg);
-    }
-    .ae-bundle-front {
-      bottom: 0; right: 0;
-      width: 120px; height: 180px;
-      z-index: 2;
-      transform: rotate(3deg);
-    }
-
-    /* Expandable book description */
-    .ae-book-details {
+    .ae-book-subtitle {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 13px; letter-spacing: 1px;
+      color: var(--light-text-secondary);
       margin-bottom: 12px;
-      border: 1px solid var(--light-border);
-      border-radius: 4px;
-      overflow: hidden;
     }
-    .ae-book-details summary {
+
+    .ae-book-desc {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 15px;
+      color: var(--light-text-secondary);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .ae-book-formats {
       font-family: 'Share Tech Mono', monospace;
       font-size: 11px; letter-spacing: 1px;
       color: var(--teal-dim);
       text-transform: uppercase;
-      padding: 10px 14px;
-      cursor: pointer;
-      display: flex; justify-content: space-between; align-items: center;
-      background: rgba(46,125,123,0.04);
-      transition: background 0.2s ease;
-      list-style: none;
-    }
-    .ae-book-details summary::-webkit-details-marker { display: none; }
-    .ae-book-details summary:hover { background: rgba(46,125,123,0.08); }
-    .ae-book-details[open] summary .ae-chevron { transform: rotate(180deg); }
-    .ae-chevron {
-      transition: transform 0.2s ease;
-      font-size: 14px;
-    }
-    .ae-book-details-text {
-      padding: 14px;
-      font-family: 'Rajdhani', sans-serif;
-      font-size: 14px;
-      color: var(--light-text-secondary);
-      line-height: 1.7;
-      border-top: 1px solid var(--light-border);
+      margin-bottom: 16px;
     }
 
-    .ae-product-label {
-      font-family: 'Share Tech Mono', monospace;
-      font-size: 10px; letter-spacing: 3px;
-      color: var(--orange); text-transform: uppercase;
-      opacity: 0.8; margin-bottom: 8px;
-    }
-
-    .ae-product-title {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 24px; letter-spacing: 2px;
-      color: var(--light-text);
-      line-height: 1.1; margin-bottom: 4px;
-    }
-
-    .ae-product-subtitle {
-      font-family: 'Rajdhani', sans-serif;
-      font-size: 12px; letter-spacing: 2px;
-      color: var(--orange); text-transform: uppercase;
-      margin-bottom: 12px;
-    }
-
-    .ae-format-toggle {
+    /* Retailer buttons */
+    .ae-retailers {
       display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-      width: 100%;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    .ae-format-btn {
-      flex: 1;
-      padding: 8px 12px;
-      border: 1px solid var(--light-border);
-      background: #fff;
-      color: var(--light-text);
-      font-family: 'Rajdhani', sans-serif;
-      font-size: 11px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      border-radius: 4px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      font-weight: 500;
-    }
-
-    .ae-format-btn:hover {
-      border-color: var(--orange);
-    }
-
-    .ae-format-btn.active {
-      background: var(--orange);
-      color: #fff;
-      border-color: var(--orange);
-    }
-
-    .ae-product-price {
-      font-family: 'Rajdhani', sans-serif;
-      font-size: 20px; font-weight: 600;
-      color: var(--orange);
-      margin-bottom: 4px;
-    }
-
-    .ae-product-price-old {
+    .ae-retailer-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 20px;
       font-family: 'Rajdhani', sans-serif;
       font-size: 14px;
-      color: var(--light-text-secondary);
-      text-decoration: line-through;
-      margin-left: 8px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      border-radius: 5px;
+      transition: all 0.2s ease;
+      text-decoration: none;
     }
 
-    .ae-product-desc {
-      font-family: 'Share Tech Mono', monospace;
-      font-size: 12px;
-      color: var(--light-text-secondary);
-      line-height: 1.6;
-      margin-bottom: 16px;
-      flex: 1;
-    }
-
-    .ae-product-desc ul {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-
-    .ae-product-desc li {
-      margin-bottom: 6px;
-    }
-
-    .ae-product-desc li::before {
-      content: '→ ';
-      color: var(--orange);
-      margin-right: 6px;
-    }
-
-    .ae-product-shipping {
-      font-family: 'Share Tech Mono', monospace;
-      font-size: 10px; letter-spacing: 1px;
-      color: var(--light-text-secondary);
-      margin-bottom: 16px;
-      padding-top: 12px;
-      border-top: 1px solid var(--light-border);
-    }
-
-    .ae-stripe-wrap {
-      width: 100%;
-      margin-bottom: 12px;
-    }
-
-    .ae-checkout-btn {
-      display: block;
-      width: 100%;
-      padding: 14px 24px;
+    .ae-retailer-btn.amazon {
       background: var(--orange);
       color: #fff;
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 18px;
-      letter-spacing: 2px;
-      text-align: center;
-      text-transform: uppercase;
-      border: none;
-      border-radius: 4px;
-      cursor: pointer;
-      transition: background 0.2s, transform 0.2s;
     }
-    .ae-checkout-btn:hover {
+    .ae-retailer-btn.amazon:hover {
       background: var(--orange-dark);
       transform: translateY(-1px);
     }
 
-    .ae-stripe-hb { display: block; }
-    .ae-stripe-pb { display: none; }
-
-    .ae-trust-section {
-      background: rgba(46,125,123,0.05);
+    .ae-retailer-btn.secondary {
+      background: #fff;
+      color: var(--light-text);
       border: 1px solid var(--light-border);
-      border-radius: 6px;
-      padding: 28px 32px;
-      text-align: center;
-      margin-bottom: 60px;
     }
-
-    .ae-trust-items {
-      display: flex;
-      justify-content: center;
-      gap: 24px;
-      flex-wrap: wrap;
-    }
-
-    .ae-trust-item {
-      font-family: 'Share Tech Mono', monospace;
-      font-size: 12px; letter-spacing: 1px;
-      color: var(--light-text-secondary);
-      display: flex; align-items: center; gap: 6px;
-    }
-
-    .ae-trust-item::before {
-      content: '✦';
+    .ae-retailer-btn.secondary:hover {
+      border-color: var(--orange);
       color: var(--orange);
-      font-size: 12px;
+      transform: translateY(-1px);
     }
 
-    /* ═══════════════════════════════════════════
-       FOOTER (DARK)
-       ═══════════════════════════════════════════ */
+    /* ═══ FOOTER ═══ */
     .ae-footer {
       background: linear-gradient(180deg, #152530 0%, #0f1820 100%);
       padding: 48px 40px 32px;
@@ -537,14 +346,12 @@
       color: #ffffff;
       transition: all 0.3s ease;
     }
-
     .ae-social-link:hover {
       border-color: var(--orange);
       color: var(--orange);
       transform: translateY(-2px);
       box-shadow: 0 4px 12px rgba(224,90,43,0.2);
     }
-
     .ae-social-link svg { width: 20px; height: 20px; fill: currentColor; display: block; }
     .ae-social-link img { width: 20px; height: 20px; display: block; border-radius: 50%; }
     .ae-social-link img.ae-icon-invert { filter: brightness(0) invert(1); border-radius: 0; }
@@ -555,16 +362,7 @@
       letter-spacing: 2px;
     }
 
-    /* ═══════════════════════════════════════════
-       MOBILE RESPONSIVE
-       ═══════════════════════════════════════════ */
-    @media (max-width: 1024px) {
-      .ae-products-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 20px;
-      }
-    }
-
+    /* ═══ MOBILE ═══ */
     @media (max-width: 768px) {
       .ae-nav { padding: 0 20px; }
       .ae-nav-links {
@@ -582,122 +380,76 @@
       }
       .ae-nav-toggle { display: block; }
 
-      .ae-header {
-        min-height: 180px;
-      }
+      .ae-header { min-height: 180px; }
+      .ae-header-content { padding: 30px 20px; }
+      .ae-page-title { font-size: 36px; }
+      .ae-shop { padding: 40px 20px; }
 
-      .ae-header-content {
-        padding: 30px 20px;
-      }
-
-      .ae-page-title {
-        font-size: 36px;
-      }
-
-      .ae-shop {
-        padding: 40px 20px;
-      }
-
-      .ae-products-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
-        margin-bottom: 40px;
-      }
-
-      .ae-product-images {
-        height: 200px;
-      }
-
-      .ae-product-image img {
-        height: 180px;
-      }
-
-      .ae-trust-items {
+      .ae-book-row {
         flex-direction: column;
-        gap: 12px;
+        align-items: center;
+        text-align: center;
+        padding: 28px 24px;
       }
 
-      .ae-trust-section {
-        padding: 20px 24px;
+      .ae-book-cover { width: 140px; }
+      .ae-book-cover img { width: 140px; }
+
+      .ae-retailers {
+        justify-content: center;
       }
     }
   </style>
-  <!-- Meta Pixel — replace 1514143590403922 with your actual pixel ID -->
-  <script>
-  !function(f,b,e,v,n,t,s)
-  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-  n.queue=[];t=b.createElement(e);t.async=!0;
-  t.src=v;s=b.getElementsByTagName(e)[0];
-  s.parentNode.insertBefore(t,s)}(window, document,'script',
-  'https://connect.facebook.net/en_US/fbevents.js');
-  fbq('set', 'autoConfig', false, '1514143590403922');
-  fbq('init', '1514143590403922');
-  fbq('track', 'PageView');
-  </script>
-  <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1514143590403922&ev=PageView&noscript=1"/></noscript>
   <!-- Structured Data -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "ItemList",
-    "name": "Anders Edwards Signed Books",
-    "itemListElement": [
+    "@type": "CollectionPage",
+    "name": "Where to Buy Anders Edwards Books",
+    "description": "Buy books by Anders Edwards on Amazon, Apple Books, Barnes & Noble, and Kobo.",
+    "url": "https://www.andersedwards.com/shop",
+    "mainEntity": [
       {
-        "@type": "ListItem",
-        "position": 1,
-        "item": {
-          "@type": "Product",
-          "name": "Erased — Signed Copy",
-          "description": "Signed paperback of Erased by Anders Edwards. Includes bookmark and character cards. Free US shipping.",
-          "image": "https://www.andersedwards.com/images/erased-cover.jpg",
-          "author": "Anders Edwards",
-          "offers": {
-            "@type": "Offer",
-            "price": "20.00",
-            "priceCurrency": "USD",
-            "availability": "https://schema.org/InStock",
-            "shippingDetails": {
-              "@type": "OfferShippingDetails",
-              "shippingRate": { "@type": "MonetaryAmount", "value": "0", "currency": "USD" },
-              "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "US" }
-            }
-          }
+        "@type": "Book",
+        "name": "Erased",
+        "author": { "@type": "Person", "name": "Anders Edwards" },
+        "bookFormat": ["https://schema.org/Paperback", "https://schema.org/Hardcover", "https://schema.org/EBook", "https://schema.org/AudiobookFormat"],
+        "isbn": "979-8345952887",
+        "genre": ["Young Adult", "Dystopian", "Science Fiction"],
+        "image": "https://www.andersedwards.com/images/erased-cover.jpg",
+        "url": "https://www.amazon.com/dp/B0F95QST3F/",
+        "offers": {
+          "@type": "Offer",
+          "availability": "https://schema.org/InStock",
+          "url": "https://www.amazon.com/dp/B0F95QST3F/"
         }
       },
       {
-        "@type": "ListItem",
-        "position": 2,
-        "item": {
-          "@type": "Product",
-          "name": "What Happened to Ava? — Signed Copy",
-          "description": "Signed copy of What Happened to Ava? by Anders Edwards. Includes bookmark and character cards.",
-          "image": "https://www.andersedwards.com/images/whta-cover.jpg",
-          "author": "Anders Edwards",
-          "offers": {
-            "@type": "Offer",
-            "price": "15.00",
-            "priceCurrency": "USD",
-            "availability": "https://schema.org/InStock"
-          }
+        "@type": "Book",
+        "name": "Kingdom Forge",
+        "author": { "@type": "Person", "name": "Anders Edwards" },
+        "bookFormat": ["https://schema.org/Paperback", "https://schema.org/Hardcover", "https://schema.org/EBook"],
+        "genre": ["Middle Grade", "Adventure"],
+        "image": "https://www.andersedwards.com/images/kingdom-forge-cover.jpg",
+        "url": "https://a.co/d/01PTAEQe",
+        "offers": {
+          "@type": "Offer",
+          "availability": "https://schema.org/InStock",
+          "url": "https://a.co/d/01PTAEQe"
         }
       },
       {
-        "@type": "ListItem",
-        "position": 3,
-        "item": {
-          "@type": "Product",
-          "name": "The Complete Collection — Erased + What Happened to Ava?",
-          "description": "Both books signed by Anders Edwards. Includes bookmark set and character cards. Save $5.",
-          "image": "https://www.andersedwards.com/images/erased-cover.jpg",
-          "author": "Anders Edwards",
-          "offers": {
-            "@type": "Offer",
-            "price": "30.00",
-            "priceCurrency": "USD",
-            "availability": "https://schema.org/InStock"
-          }
+        "@type": "Book",
+        "name": "What Happened to Ava?",
+        "author": { "@type": "Person", "name": "Anders Edwards" },
+        "bookFormat": ["https://schema.org/Paperback", "https://schema.org/EBook"],
+        "genre": ["Young Adult", "Dystopian", "Novella"],
+        "image": "https://www.andersedwards.com/images/whta-cover.jpg",
+        "url": "https://www.amazon.com/dp/B0GRJW3CM1",
+        "offers": {
+          "@type": "Offer",
+          "availability": "https://schema.org/InStock",
+          "url": "https://www.amazon.com/dp/B0GRJW3CM1"
         }
       }
     ]
@@ -705,9 +457,6 @@
   </script>
 </head>
 <body>
-  <!-- ════════════════════════════════════════════
-       HEADER (DARK)
-       ════════════════════════════════════════════ -->
   <!-- NAV -->
   <nav class="ae-nav">
     <a href="/" class="ae-nav-logo">Anders Edwards</a>
@@ -721,6 +470,7 @@
     </div>
   </nav>
 
+  <!-- HEADER -->
   <header class="ae-header">
     <div class="ae-grid-bg"></div>
     <div class="ae-scanlines"></div>
@@ -733,149 +483,103 @@
     <div class="ae-bracket ae-bracket-br"></div>
 
     <div class="ae-header-content">
-      <div class="ae-label-top">// Signed Edition</div>
-      <h1 class="ae-page-title">Get Your Signed Copy</h1>
+      <div class="ae-label-top">// Books by Anders Edwards</div>
+      <h1 class="ae-page-title">Where to Buy</h1>
       <div class="ae-divider">
         <div class="ae-divider-line"></div>
         <div class="ae-divider-diamond"></div>
         <div class="ae-divider-line right"></div>
       </div>
+      <p class="ae-header-sub">Available on Amazon, Apple Books, Barnes &amp; Noble, and Kobo</p>
     </div>
   </header>
 
-  <!-- ════════════════════════════════════════════
-       SHOP SECTION
-       ════════════════════════════════════════════ -->
+  <!-- BOOKS -->
   <section class="ae-shop">
     <div class="ae-shop-inner">
-      <div class="ae-products-grid">
-        <!-- Product 1: Erased (with HB/PB toggle) -->
-        <div class="ae-product-card">
-          <div class="ae-product-images">
-            <div class="ae-product-image">
-              <img src="images/erased-cover.jpg" alt="Erased Signed Copy" width="160" height="256" decoding="async">
-            </div>
-          </div>
-          <div class="ae-product-label">// Signed Copy</div>
-          <div class="ae-product-title">Erased</div>
-          <div class="ae-product-subtitle">The Erased Series</div>
-          <div class="ae-format-toggle">
-            <button class="ae-format-btn active" data-format="hb" data-price="$27.00">Hardback</button>
-            <button class="ae-format-btn" data-format="pb" data-price="$20.00">Paperback</button>
-          </div>
-          <div class="ae-product-price">$27.00</div>
-          <div class="ae-product-desc">
-            <ul>
-              <li>Dystopian Novel</li>
-              <li>Signed by Author</li>
-              <li>Bookmark</li>
-              <li>Character Cards</li>
-            </ul>
-          </div>
-          <details class="ae-book-details">
-            <summary>Book Description <span class="ae-chevron">▾</span></summary>
-            <div class="ae-book-details-text">
-              Seph lives in a world meticulously engineered for efficiency. Every decision is optimized by the nano chip embedded beneath his skin. The chip promises safety, health, and order — but Seph has always felt like an outlier. As he unravels the truth behind NexTech, the corporation controlling the chips, he discovers a plan far darker than he could have imagined. In a world where every movement is tracked, every emotion analyzed, and every relationship predetermined, rebellion isn't just dangerous — it's nearly impossible.
-            </div>
-          </details>
-          <div class="ae-product-shipping">Free US shipping</div>
-          <div class="ae-stripe-wrap ae-stripe-hb">
-            <a href="https://buy.stripe.com/14A14p3WEdsI9wH8t6fbq02" class="ae-checkout-btn" target="_blank" rel="noopener">Buy Now</a>
-          </div>
-          <div class="ae-stripe-wrap ae-stripe-pb">
-            <a href="https://buy.stripe.com/3cI9AV9gYewM7oz9xafbq03" class="ae-checkout-btn" target="_blank" rel="noopener">Buy Now</a>
-          </div>
-        </div>
 
-        <!-- Product 2: What Happened to Ava? -->
-        <div class="ae-product-card">
-          <div class="ae-product-images">
-            <div class="ae-product-image">
-              <img src="images/whta-cover.jpg" alt="What Happened to Ava? Signed Copy" width="160" height="240" decoding="async">
-            </div>
-          </div>
-          <div class="ae-product-label">// Signed Copy</div>
-          <div class="ae-product-title">What Happened to Ava?</div>
-          <div class="ae-product-subtitle">An Erased Novella</div>
-          <div class="ae-product-price">$15.00</div>
-          <div class="ae-product-desc">
-            <ul>
-              <li>Companion Novella</li>
-              <li>Signed by Author</li>
-              <li>Bookmark</li>
-              <li>Character Cards</li>
-            </ul>
-          </div>
-          <details class="ae-book-details">
-            <summary>Book Description <span class="ae-chevron">▾</span></summary>
-            <div class="ae-book-details-text">
-              Before she disappeared, Ava uncovered the truth. Ava was a senior developer at NexTech — brilliant, trusted, and deeply loyal to the system that promised a better world. When data she was analyzing vanished overnight, she looked closer. What she uncovered wasn't a glitch. As Ava searched deeper into NexTech's systems, she begins to realize that the technology designed to read human emotion may be doing something far more dangerous. Some truths don't get exposed. They get erased.
-            </div>
-          </details>
-          <div class="ae-product-shipping">Free US shipping</div>
-          <div class="ae-stripe-wrap">
-            <a href="https://buy.stripe.com/00w28t0KsewM10bdNqfbq04" class="ae-checkout-btn" target="_blank" rel="noopener">Buy Now</a>
-          </div>
+      <!-- ═══ KINGDOM FORGE ═══ -->
+      <div class="ae-book-row">
+        <div class="ae-book-cover">
+          <img src="images/kingdom-forge-cover.jpg" alt="Kingdom Forge by Anders Edwards" width="160" decoding="async">
         </div>
-
-        <!-- Product 3: The Bundle -->
-        <div class="ae-product-card">
-          <div class="ae-product-badge teal">Best Value</div>
-          <div class="ae-product-images">
-            <div class="ae-bundle-stack">
-              <img src="images/erased-cover.jpg" alt="Erased" class="ae-bundle-back" width="120" height="192" decoding="async">
-              <img src="images/whta-cover.jpg" alt="What Happened to Ava?" class="ae-bundle-front" width="120" height="180" decoding="async">
-            </div>
-          </div>
-          <div class="ae-product-label">// Bundle</div>
-          <div class="ae-product-title">The Complete Collection</div>
-          <div class="ae-product-subtitle">Erased + What Happened to Ava? · Paperback</div>
-          <div class="ae-product-price">$30.00<span class="ae-product-price-old">$35.00</span></div>
-          <div class="ae-product-desc">
-            <ul>
-              <li>Both Books Signed</li>
-              <li>Bookmark Set</li>
-              <li>Character Cards</li>
-              <li>Save $5</li>
-            </ul>
-          </div>
-          <div class="ae-product-shipping">Free US shipping</div>
-          <div class="ae-stripe-wrap">
-            <a href="https://buy.stripe.com/14A6oJ8cUewM8sD7p2fbq05" class="ae-checkout-btn" target="_blank" rel="noopener">Buy Now</a>
+        <div class="ae-book-info">
+          <div class="ae-book-label">// Middle Grade Illustrated Novel</div>
+          <div class="ae-book-title">Kingdom Forge</div>
+          <div class="ae-book-subtitle">A story about online safety, friendship &amp; the hidden dangers of the digital world</div>
+          <p class="ae-book-desc">
+            Diary of a Wimpy Kid meets Ready Player One. When 12-year-old Marcus discovers a mysterious game called Kingdom Forge, it seems too good to be true. But as the lines between the game and reality blur, Marcus realizes the dangers lurking behind the screen are far more real than he imagined.
+          </p>
+          <div class="ae-book-formats">Paperback &middot; Hardcover &middot; eBook</div>
+          <div class="ae-retailers">
+            <a href="https://a.co/d/01PTAEQe" class="ae-retailer-btn amazon" target="_blank" rel="noopener">Amazon</a>
+            <a href="https://books.apple.com/us/book/kingdom-forge/id6787246663" class="ae-retailer-btn secondary" target="_blank" rel="noopener">Apple Books</a>
+            <a href="https://www.barnesandnoble.com/w/kingdom-forge-anders-edwards/1150321081?ean=2940196226045" class="ae-retailer-btn secondary" target="_blank" rel="noopener">Barnes &amp; Noble</a>
+            <a href="https://www.kobo.com/us/en/ebook/kingdom-forge" class="ae-retailer-btn secondary" target="_blank" rel="noopener">Kobo</a>
           </div>
         </div>
       </div>
 
-      <!-- Trust Section -->
-      <div class="ae-trust-section">
-        <div class="ae-trust-items">
-          <div class="ae-trust-item">Signed by Author</div>
-          <div class="ae-trust-item">Secure Checkout</div>
-          <div class="ae-trust-item">Ships Within 5 Business Days</div>
+      <!-- ═══ ERASED ═══ -->
+      <div class="ae-book-row">
+        <div class="ae-book-cover">
+          <img src="images/erased-cover.jpg" alt="Erased by Anders Edwards" width="160" decoding="async">
+        </div>
+        <div class="ae-book-info">
+          <div class="ae-book-label">// YA Dystopian Thriller</div>
+          <div class="ae-book-title">Erased</div>
+          <div class="ae-book-subtitle">The Erased Series</div>
+          <p class="ae-book-desc">
+            In a world meticulously engineered for efficiency, every decision is optimized by the nano chip embedded beneath your skin. When Seph uncovers the truth behind NexTech, he discovers a plan far darker than he could have imagined. Rebellion isn't just dangerous &mdash; it's nearly impossible.
+          </p>
+          <div class="ae-book-formats">Paperback &middot; Hardcover &middot; eBook &middot; Audiobook</div>
+          <div class="ae-retailers">
+            <a href="https://www.amazon.com/dp/B0F95QST3F/" class="ae-retailer-btn amazon" target="_blank" rel="noopener">Amazon</a>
+            <a href="https://books.apple.com/us/book/erased/id6744037973" class="ae-retailer-btn secondary" target="_blank" rel="noopener">Apple Books</a>
+            <a href="https://www.barnesandnoble.com/w/erased-anders-edwards/1147214860?ean=9798992491111" class="ae-retailer-btn secondary" target="_blank" rel="noopener">Barnes &amp; Noble</a>
+            <a href="https://www.kobo.com/us/en/ebook/erased-59" class="ae-retailer-btn secondary" target="_blank" rel="noopener">Kobo</a>
+          </div>
         </div>
       </div>
+
+      <!-- ═══ WHAT HAPPENED TO AVA? ═══ -->
+      <div class="ae-book-row">
+        <div class="ae-book-cover">
+          <img src="images/whta-cover.jpg" alt="What Happened to Ava? by Anders Edwards" width="160" decoding="async">
+        </div>
+        <div class="ae-book-info">
+          <div class="ae-book-label">// An Erased Novella</div>
+          <div class="ae-book-title">What Happened to Ava?</div>
+          <div class="ae-book-subtitle">The Erased Series</div>
+          <p class="ae-book-desc">
+            Before she disappeared, Ava uncovered the truth. A senior developer at NexTech &mdash; brilliant, trusted, and deeply loyal &mdash; she looked closer when data she was analyzing vanished overnight. What she uncovered wasn't a glitch. Some truths don't get exposed. They get erased.
+          </p>
+          <div class="ae-book-formats">Paperback &middot; eBook</div>
+          <div class="ae-retailers">
+            <a href="https://www.amazon.com/dp/B0GRJW3CM1" class="ae-retailer-btn amazon" target="_blank" rel="noopener">Amazon</a>
+            <a href="https://books.apple.com/us/book/what-happened-to-ava/id6762025060" class="ae-retailer-btn secondary" target="_blank" rel="noopener">Apple Books</a>
+            <a href="https://www.barnesandnoble.com/w/what-happened-to-ava-anders-edwards/1149887074?ean=2940196386428" class="ae-retailer-btn secondary" target="_blank" rel="noopener">Barnes &amp; Noble</a>
+            <a href="https://www.kobo.com/us/en/ebook/what-happened-to-ava" class="ae-retailer-btn secondary" target="_blank" rel="noopener">Kobo</a>
+          </div>
+        </div>
+      </div>
+
     </div>
   </section>
 
-  <!-- ════════════════════════════════════════════
-       FOOTER (DARK)
-       ════════════════════════════════════════════ -->
+  <!-- FOOTER -->
   <footer class="ae-footer">
     <div class="ae-social-label">// Connect with Anders</div>
     <div class="ae-social-links">
-      <!-- Bluesky -->
       <a href="https://bsky.app/profile/andersedwards.bsky.social" class="ae-social-link" target="_blank" rel="noopener" aria-label="Bluesky" title="Bluesky">
         <img src="images/Bluesky.png" alt="Bluesky" width="20" height="20">
       </a>
-      <!-- TikTok -->
       <a href="https://www.tiktok.com/@anders.edwards" class="ae-social-link" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok">
         <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.88-2.88 2.89 2.89 0 0 1 2.88-2.88c.28 0 .55.04.81.1v-3.52a6.37 6.37 0 0 0-.81-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.71a8.26 8.26 0 0 0 4.83 1.56V6.82a4.83 4.83 0 0 1-1.07-.13Z" fill="currentColor"/></svg>
       </a>
-      <!-- Instagram -->
       <a href="https://www.instagram.com/anders_edwards" class="ae-social-link" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
         <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z" fill="currentColor"/></svg>
       </a>
-      <!-- Threads -->
       <a href="https://www.threads.net/@anders_edwards" class="ae-social-link" target="_blank" rel="noopener" aria-label="Threads" title="Threads">
         <img src="images/Threads.png" alt="Threads" width="20" height="20" class="ae-icon-invert">
       </a>
@@ -884,19 +588,6 @@
   </footer>
 
   <script>
-    // Format toggle for Erased card
-    document.querySelectorAll('.ae-format-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const card = btn.closest('.ae-product-card');
-        card.querySelectorAll('.ae-format-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        card.querySelector('.ae-product-price').textContent = btn.dataset.price;
-        // Show/hide checkout buttons based on format
-        card.querySelectorAll('.ae-stripe-wrap').forEach(w => w.style.display = 'none');
-        card.querySelector('.ae-stripe-' + btn.dataset.format).style.display = 'block';
-      });
-    });
-
     // Mobile nav toggle
     document.querySelector('.ae-nav-toggle')?.addEventListener('click', () => {
       document.querySelector('.ae-nav-links')?.classList.toggle('open');
