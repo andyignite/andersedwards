@@ -6,4 +6,5 @@
 /erased-landing    /erased-landing.html    200
 /erased    /erased-landing.html    200
 /book    /book.html    200
+/api/*    /.netlify/functions/:splat    200
 /*    /index.html   200

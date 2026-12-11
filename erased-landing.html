@@ -1504,17 +1504,14 @@
       </p>
       <p style="font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:2px;color:var(--teal-dark);text-transform:uppercase;margin-bottom:24px;">No purchase necessary</p>
 
-      <iframe name="mc_giveaway_frame" style="display:none;"></iframe>
-      <form id="giveawayFormWrap" action="https://andersedwards.us9.list-manage.com/subscribe/post?u=281067a600de8fb2ac46904df&amp;id=eca556c2a0&amp;f_id=009419e1f0" method="POST" target="mc_giveaway_frame" onsubmit="return validateGiveaway()">
-        <input type="hidden" name="SOURCE" value="Erased Giveaway">
-        <div aria-hidden="true" style="position:absolute;left:-5000px;">
-          <input type="text" name="b_281067a600de8fb2ac46904df_eca556c2a0" tabindex="-1" value="">
-        </div>
+      <form id="giveawayFormWrap" class="ep-subscribe" action="/api/subscribe" method="post">
+        <input type="hidden" name="list" value="anders">
+        <div style="position:absolute;left:-9999px" aria-hidden="true"><input name="company" tabindex="-1" autocomplete="off"></div>
         <div style="display:flex;gap:0;max-width:460px;margin:0 auto;">
-          <input type="email" name="EMAIL" id="giveawayEmail" placeholder="Enter your email..." required style="flex:1;padding:14px 18px;font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:500;background:var(--light-bg);border:2px solid var(--border);border-right:none;border-radius:5px 0 0 5px;color:var(--text-dark);outline:none;">
+          <input type="email" name="email" id="giveawayEmail" placeholder="Enter your email..." required style="flex:1;padding:14px 18px;font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:500;background:var(--light-bg);border:2px solid var(--border);border-right:none;border-radius:5px 0 0 5px;color:var(--text-dark);outline:none;">
           <button type="submit" id="giveawaySubmit" style="padding:14px 24px;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:15px;letter-spacing:1px;text-transform:uppercase;background:linear-gradient(135deg,var(--orange),var(--orange-hover));color:#fff;border:none;border-radius:0 5px 5px 0;cursor:pointer;white-space:nowrap;">Enter to Win</button>
         </div>
-        <div id="giveawayError" style="display:none;font-size:13px;color:var(--orange);margin-top:8px;"></div>
+        <p class="ep-msg" role="status" aria-live="polite" style="font-size:13px;color:var(--orange);margin-top:8px;"></p>
       </form>
       <div id="giveawaySuccess" style="display:none;font-size:15px;color:var(--teal-dark);font-weight:600;margin-top:16px;">
         &#10003; You're entered! We'll notify the winner at the end of each month.
@@ -1567,21 +1564,17 @@
         <div class="lp-guide-desc">
           Sign up and we'll email you the complete resource guide &mdash; extended conversation prompts, classroom activities, discussion questions by chapter, and curated links on technology, privacy, and digital wellness.
         </div>
-        <iframe name="mc_erased_guide_frame" style="display:none;"></iframe>
-        <form id="erasedGuideFormWrap" action="https://andersedwards.us9.list-manage.com/subscribe/post?u=281067a600de8fb2ac46904df&amp;id=eca556c2a0&amp;f_id=009419e1f0" method="POST" target="mc_erased_guide_frame" onsubmit="return validateErasedGuide()">
-          <input type="hidden" name="SOURCE" value="Erased Guide">
-          <!-- Mailchimp bot detection — do not remove -->
-          <div aria-hidden="true" style="position: absolute; left: -5000px;">
-            <input type="text" name="b_281067a600de8fb2ac46904df_eca556c2a0" tabindex="-1" value="">
-          </div>
+        <form id="erasedGuideFormWrap" class="ep-subscribe" action="/api/subscribe" method="post">
+          <input type="hidden" name="list" value="anders">
+          <div style="position:absolute;left:-9999px" aria-hidden="true"><input name="company" tabindex="-1" autocomplete="off"></div>
           <div class="lp-guide-form">
-            <input type="email" name="EMAIL" id="erasedGuideEmail" class="lp-guide-input" placeholder="Enter your email..." required>
+            <input type="email" name="email" id="erasedGuideEmail" class="lp-guide-input" placeholder="Enter your email..." required>
             <button type="submit" id="erasedGuideSubmit" class="lp-guide-btn">Send Me the Guide</button>
           </div>
-          <div id="erasedGuideError" class="lp-guide-error"></div>
+          <p class="ep-msg lp-guide-error" role="status" aria-live="polite"></p>
           <div class="lp-guide-note">// No spam &middot; Unsubscribe anytime</div>
         </form>
-        <div id="erasedGuideSuccess" class="lp-guide-success">
+        <div id="erasedGuideSuccess" class="lp-guide-success" style="display:none;">
           &#10003; You're in! Check your inbox for the resource guide.
         </div>
       </div>
@@ -1827,57 +1820,32 @@
       if (e.target === this) closeCh1();
     });
 
-    // Resource guide signup
-    function validateErasedGuide() {
-      var email = document.getElementById('erasedGuideEmail').value.trim();
-      var errorEl = document.getElementById('erasedGuideError');
-
-      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        errorEl.textContent = 'Please enter a valid email address.';
-        errorEl.style.display = 'block';
-        return false;
-      }
-
-      errorEl.style.display = 'none';
-      document.getElementById('erasedGuideSubmit').disabled = true;
-      document.getElementById('erasedGuideSubmit').textContent = 'Sending...';
-
-      setTimeout(function() { showErasedGuideSuccess(); }, 1500);
-      return true;
-    }
-
-    function showErasedGuideSuccess() {
-      if (window._erasedGuideSubmitted) return;
-      window._erasedGuideSubmitted = true;
-      document.getElementById('erasedGuideFormWrap').style.display = 'none';
-      document.getElementById('erasedGuideSuccess').style.display = 'block';
-      if (typeof fbq === 'function') fbq('track', 'Lead', { content_name: 'Erased Resource Guide', value: 1.00, currency: 'USD' });
-    }
-
-    // Giveaway signup
-    function validateGiveaway() {
-      var email = document.getElementById('giveawayEmail').value.trim();
-      var errorEl = document.getElementById('giveawayError');
-
-      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        errorEl.textContent = 'Please enter a valid email address.';
-        errorEl.style.display = 'block';
-        return false;
-      }
-
-      errorEl.style.display = 'none';
-      document.getElementById('giveawaySubmit').disabled = true;
-      document.getElementById('giveawaySubmit').textContent = 'Entering...';
-
-      setTimeout(function() {
-        if (window._giveawaySubmitted) return;
-        window._giveawaySubmitted = true;
-        document.getElementById('giveawayFormWrap').style.display = 'none';
-        document.getElementById('giveawaySuccess').style.display = 'block';
-        if (typeof fbq === 'function') fbq('track', 'Lead', { content_name: 'Erased Giveaway' });
-      }, 1500);
-      return true;
-    }
+    // Resend subscribe handler for all forms
+    document.querySelectorAll('.ep-subscribe').forEach((form) => {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const msg = form.querySelector('.ep-msg'), btn = form.querySelector('button');
+        const origText = btn.textContent;
+        const data = Object.fromEntries(new FormData(form));
+        btn.disabled = true; btn.textContent = 'Sending…'; msg.textContent = '';
+        try {
+          const r = await fetch('/api/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+          const j = await r.json();
+          if (!r.ok) throw new Error(j.message);
+          // Show success state
+          form.style.display = 'none';
+          var successEl = form.id === 'giveawayFormWrap' ? document.getElementById('giveawaySuccess')
+                        : form.id === 'erasedGuideFormWrap' ? document.getElementById('erasedGuideSuccess') : null;
+          if (successEl) successEl.style.display = 'block';
+          // Track with Meta pixel
+          if (typeof fbq === 'function') {
+            var name = form.id === 'giveawayFormWrap' ? 'Erased Giveaway' : 'Erased Resource Guide';
+            fbq('track', 'Lead', { content_name: name });
+          }
+        } catch (err) { msg.textContent = err.message || 'Something went wrong. Try again?'; }
+        btn.disabled = false; btn.textContent = origText;
+      });
+    });
 
     // Override SOURCE from URL param (e.g. ?src=book from QR code)
     (function() {

@@ -518,17 +518,14 @@
       <div class="gate-title">Unlock the Full Guide</div>
       <p class="gate-sub">Enter your email to instantly unlock the discussion guide, lesson plan, vocabulary, and safety resources below.</p>
 
-      <iframe name="mc_book_frame" style="display:none;"></iframe>
-      <form id="gateForm" action="https://andersedwards.us9.list-manage.com/subscribe/post?u=281067a600de8fb2ac46904df&amp;id=eca556c2a0&amp;f_id=009919e1f0" method="POST" target="mc_book_frame" onsubmit="return handleGateSubmit()">
-        <input type="hidden" name="SOURCE" value="KF Book">
-        <div aria-hidden="true" style="position: absolute; left: -5000px;">
-          <input type="text" name="b_281067a600de8fb2ac46904df_eca556c2a0" tabindex="-1" value="">
-        </div>
+      <form id="gateForm" class="ep-subscribe" action="/api/subscribe" method="post">
+        <input type="hidden" name="list" value="anders">
+        <div style="position:absolute;left:-9999px" aria-hidden="true"><input name="company" tabindex="-1" autocomplete="off"></div>
         <div class="gate-form">
-          <input type="email" name="EMAIL" id="gateEmail" class="gate-input" placeholder="Your email address..." required>
+          <input type="email" name="email" id="gateEmail" class="gate-input" placeholder="Your email address..." required>
           <button type="submit" id="gateBtn" class="gate-btn">Unlock</button>
         </div>
-        <div id="gateError" class="gate-error"></div>
+        <p class="ep-msg gate-error" role="status" aria-live="polite"></p>
         <div class="gate-note">// No spam &middot; Unsubscribe anytime</div>
       </form>
 
@@ -771,25 +768,20 @@
 
   <script>
     // ═══ GATE LOGIC ═══
-    function handleGateSubmit() {
-      var email = document.getElementById('gateEmail').value.trim();
-      var errorEl = document.getElementById('gateError');
-
-      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        errorEl.textContent = 'Please enter a valid email address.';
-        errorEl.style.display = 'block';
-        return false;
-      }
-
-      errorEl.style.display = 'none';
-      document.getElementById('gateBtn').disabled = true;
-      document.getElementById('gateBtn').textContent = 'Unlocking...';
-
-      // Submit to Mailchimp (form handles this via iframe)
-      // Then unlock the content
-      setTimeout(function() { unlockGuide(); }, 1200);
-      return true;
-    }
+    // Resend subscribe handler for gate form
+    document.getElementById('gateForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      var form = this;
+      var msg = form.querySelector('.ep-msg'), btn = document.getElementById('gateBtn');
+      var data = Object.fromEntries(new FormData(form));
+      btn.disabled = true; btn.textContent = 'Unlocking…'; msg.textContent = '';
+      try {
+        var r = await fetch('/api/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+        var j = await r.json();
+        if (!r.ok) throw new Error(j.message);
+        unlockGuide();
+      } catch (err) { msg.textContent = err.message || 'Something went wrong. Try again?'; btn.disabled = false; btn.textContent = 'Unlock'; }
+    });
 
     function unlockGuide() {
       // Collapse gate card

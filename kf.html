@@ -919,21 +919,17 @@
         <div class="kf-guide-desc">
           Sign up and we'll email you the full discussion guide for parents and teachers &mdash; conversation prompts, warning signs to watch for, and age-appropriate talking points for online safety.
         </div>
-        <iframe name="mc_kf_frame" style="display:none;"></iframe>
-        <form id="guideFormWrap" action="https://andersedwards.us9.list-manage.com/subscribe/post?u=281067a600de8fb2ac46904df&amp;id=eca556c2a0&amp;f_id=009919e1f0" method="POST" target="mc_kf_frame" onsubmit="return validateGuide()">
-          <input type="hidden" name="SOURCE" value="Guide">
-          <!-- Mailchimp bot detection — do not remove -->
-          <div aria-hidden="true" style="position: absolute; left: -5000px;">
-            <input type="text" name="b_281067a600de8fb2ac46904df_eca556c2a0" tabindex="-1" value="">
-          </div>
+        <form id="guideFormWrap" class="ep-subscribe" action="/api/subscribe" method="post">
+          <input type="hidden" name="list" value="anders">
+          <div style="position:absolute;left:-9999px" aria-hidden="true"><input name="company" tabindex="-1" autocomplete="off"></div>
           <div class="kf-guide-form">
-            <input type="email" name="EMAIL" id="guideEmail" class="kf-guide-input" placeholder="Enter your email..." required>
+            <input type="email" name="email" id="guideEmail" class="kf-guide-input" placeholder="Enter your email..." required>
             <button type="submit" id="guideSubmit" class="kf-guide-btn">Send Me the Guide</button>
           </div>
-          <div id="guideError" class="kf-guide-error"></div>
+          <p class="ep-msg kf-guide-error" role="status" aria-live="polite"></p>
           <div class="kf-guide-note">// No spam &middot; Unsubscribe anytime</div>
         </form>
-        <div id="guideSuccess" class="kf-guide-success">
+        <div id="guideSuccess" class="kf-guide-success" style="display:none;">
           &#10003; You're in! Check your inbox for the discussion guide.
         </div>
       </div>
@@ -945,22 +941,18 @@
         <div class="kf-classroom-desc">
           Teaching online safety to your class? We offer discounted bundles for schools and educators. Drop your info and we'll send you pricing details.
         </div>
-        <iframe name="mc_classroom_frame" style="display:none;"></iframe>
-        <form id="classroomFormWrap" action="https://andersedwards.us9.list-manage.com/subscribe/post?u=281067a600de8fb2ac46904df&amp;id=eca556c2a0&amp;f_id=009919e1f0" method="POST" target="mc_classroom_frame" onsubmit="return validateClassroom()">
-          <input type="hidden" name="SOURCE" value="Classroom">
-          <!-- Mailchimp bot detection — do not remove -->
-          <div aria-hidden="true" style="position: absolute; left: -5000px;">
-            <input type="text" name="b_281067a600de8fb2ac46904df_eca556c2a0" tabindex="-1" value="">
-          </div>
+        <form id="classroomFormWrap" class="ep-subscribe" action="/api/subscribe" method="post">
+          <input type="hidden" name="list" value="anders">
+          <div style="position:absolute;left:-9999px" aria-hidden="true"><input name="company" tabindex="-1" autocomplete="off"></div>
           <div class="kf-classroom-form">
-            <input type="email" name="EMAIL" id="classroomEmail" class="kf-classroom-input" placeholder="Your email..." required>
-            <input type="text" id="classroomSchool" class="kf-classroom-input" placeholder="School name (optional)">
+            <input type="email" name="email" id="classroomEmail" class="kf-classroom-input" placeholder="Your email..." required>
+            <input type="text" name="first_name" id="classroomSchool" class="kf-classroom-input" placeholder="School name (optional)">
             <button type="submit" id="classroomSubmit" class="kf-classroom-btn">Request Pricing</button>
           </div>
-          <div id="classroomError" class="kf-classroom-error"></div>
+          <p class="ep-msg kf-classroom-error" role="status" aria-live="polite"></p>
           <div class="kf-classroom-note">// We'll respond within one business day</div>
         </form>
-        <div id="classroomSuccess" class="kf-classroom-success">
+        <div id="classroomSuccess" class="kf-classroom-success" style="display:none;">
           &#10003; Got it! We'll email you classroom bundle pricing shortly.
         </div>
       </div>
@@ -998,60 +990,28 @@
       document.querySelector('.ae-nav-links')?.classList.toggle('open');
     });
 
-    // Discussion guide signup — real HTML form posts to hidden iframe
-    function validateGuide() {
-      var email = document.getElementById('guideEmail').value.trim();
-      var errorEl = document.getElementById('guideError');
-
-      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        errorEl.textContent = 'Please enter a valid email address.';
-        errorEl.style.display = 'block';
-        return false; // prevent submit
-      }
-
-      errorEl.style.display = 'none';
-      document.getElementById('guideSubmit').disabled = true;
-      document.getElementById('guideSubmit').textContent = 'Sending...';
-
-      // Show success after form submits to iframe
-      setTimeout(function() { showGuideSuccess(); }, 1500);
-      return true; // allow submit
-    }
-
-    function showGuideSuccess() {
-      if (window._kfGuideSubmitted) return;
-      window._kfGuideSubmitted = true;
-      document.getElementById('guideFormWrap').style.display = 'none';
-      document.getElementById('guideSuccess').style.display = 'block';
-      if (typeof rdt === 'function') rdt('track', 'Lead', { content_name: 'KF Discussion Guide' });
-    }
-
-    // Classroom bundle signup
-    function validateClassroom() {
-      var email = document.getElementById('classroomEmail').value.trim();
-      var errorEl = document.getElementById('classroomError');
-
-      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        errorEl.textContent = 'Please enter a valid email address.';
-        errorEl.style.display = 'block';
-        return false;
-      }
-
-      errorEl.style.display = 'none';
-      document.getElementById('classroomSubmit').disabled = true;
-      document.getElementById('classroomSubmit').textContent = 'Sending...';
-
-      setTimeout(function() { showClassroomSuccess(); }, 1500);
-      return true;
-    }
-
-    function showClassroomSuccess() {
-      if (window._kfClassroomSubmitted) return;
-      window._kfClassroomSubmitted = true;
-      document.getElementById('classroomFormWrap').style.display = 'none';
-      document.getElementById('classroomSuccess').style.display = 'block';
-      if (typeof rdt === 'function') rdt('track', 'Lead', { content_name: 'KF Classroom Bundle' });
-    }
+    // Resend subscribe handler for all forms
+    document.querySelectorAll('.ep-subscribe').forEach((form) => {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const msg = form.querySelector('.ep-msg'), btn = form.querySelector('button');
+        const data = Object.fromEntries(new FormData(form));
+        btn.disabled = true; btn.textContent = 'Sending…'; msg.textContent = '';
+        try {
+          const r = await fetch('/api/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+          const j = await r.json();
+          if (!r.ok) throw new Error(j.message);
+          // Show success state
+          form.style.display = 'none';
+          var successEl = form.nextElementSibling;
+          while (successEl && !successEl.classList.contains('kf-guide-success') && !successEl.classList.contains('kf-classroom-success')) successEl = successEl.nextElementSibling;
+          if (successEl) successEl.style.display = 'block';
+          // Track with Reddit pixel
+          if (typeof rdt === 'function') rdt('track', 'Lead', { content_name: form.id === 'guideFormWrap' ? 'KF Discussion Guide' : 'KF Classroom Bundle' });
+        } catch (err) { msg.textContent = err.message || 'Something went wrong. Try again?'; }
+        btn.disabled = false; btn.textContent = form.id === 'guideFormWrap' ? 'Send Me the Guide' : 'Request Pricing';
+      });
+    });
 
     // Track Buy on Amazon clicks
     document.querySelectorAll('a[href*="a.co"]').forEach(function(link) {
