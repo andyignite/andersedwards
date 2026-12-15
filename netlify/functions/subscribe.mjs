@@ -56,6 +56,18 @@ export default async (req) => {
       return reply(req, false, "Something went wrong. Try again in a minute?", 502);
     }
   }
+  // Notify site owner of new subscriber (fire-and-forget)
+  const referer = req.headers.get("referer") || "unknown page";
+  const notifyTo = process.env.SUBSCRIBE_NOTIFY_EMAIL;
+  if (notifyTo) {
+    resend("POST", "/emails", {
+      from: "Anders Edwards Site <noreply@andersedwards.com>",
+      to: notifyTo,
+      subject: `New subscriber: ${email}`,
+      html: `<p><strong>${email}</strong>${first ? ` (${first})` : ""} just subscribed.</p><p>From: ${referer}<br>List: ${lists.join(", ")}<br>Time: ${new Date().toISOString()}</p>`,
+    }).catch(() => {}); // don't block the response if notification fails
+  }
+
   return reply(req, true, "You're in! Check your inbox for a welcome email.");
 };
 
